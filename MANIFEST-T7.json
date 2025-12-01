@@ -1,0 +1,192 @@
+{
+  "taskId": "T7-HARDEN",
+  "description": "Production hardening with monitoring, cost controls, data cleanup, and compliance",
+  "previousTask": "T6-CICD",
+  "files": [
+    {
+      "path": "packages/backend-cleanup/src/cleanup.ts",
+      "description": "Data cleanup functions for device and listing retention policies"
+    },
+    {
+      "path": "packages/backend-cleanup/src/cleanup.test.ts",
+      "description": "TDD unit tests for cleanup functions with mocked DynamoDB"
+    },
+    {
+      "path": "packages/backend-cleanup/src/index.ts",
+      "description": "Scheduled Lambda handler for automated data cleanup"
+    },
+    {
+      "path": "packages/infra/src/monitoring.ts",
+      "description": "CloudWatch dashboard construct with Lambda and DynamoDB metrics"
+    },
+    {
+      "path": "packages/infra/src/budget.ts",
+      "description": "AWS Budget construct with cost alerts and SNS notifications"
+    },
+    {
+      "path": "packages/infra/src/cleanup-lambda.ts",
+      "description": "CDK construct for scheduled cleanup Lambda with EventBridge"
+    },
+    {
+      "path": "packages/infra/src/home-business-stack.ts",
+      "description": "Updated main stack with monitoring, budget, and cleanup integration"
+    },
+    {
+      "path": "packages/infra/src/index.test.ts",
+      "description": "Enhanced CDK tests with monitoring, budget, and cleanup validation"
+    },
+    {
+      "path": "PRIVACY-POLICY.md",
+      "description": "Comprehensive privacy policy with GDPR and NZ Privacy Act compliance"
+    },
+    {
+      "path": "ROLLOUT-PLAN.md",
+      "description": "Detailed production rollout plan with metrics and success criteria"
+    }
+  ],
+  "hardeningFeatures": {
+    "monitoring": {
+      "dashboard": "CloudWatch dashboard with real-time metrics",
+      "alarms": "Error rate and response time alerts",
+      "metrics": [
+        "Lambda invocations/errors/duration",
+        "DynamoDB read/write capacity",
+        "API Gateway requests/errors",
+        "Cost estimation"
+      ]
+    },
+    "costControl": {
+      "budget": "$100/month default limit with 80% and 100% alerts",
+      "billing": "On-demand DynamoDB to prevent overruns",
+      "monitoring": "Cost per MAU tracking",
+      "alerts": "SNS notifications for budget thresholds"
+    },
+    "dataRetention": {
+      "devices": "90-day retention from last activity",
+      "listings": "30-day retention after expiration",
+      "automation": "Daily cleanup job at 2 AM UTC",
+      "recovery": "7-day soft delete window"
+    },
+    "compliance": {
+      "gdpr": "EU data subject rights implementation",
+      "privacyAct": "New Zealand Privacy Act 2020 compliance",
+      "retention": "Automated data lifecycle management",
+      "audit": "CloudWatch logs for all data operations"
+    }
+  },
+  "testStatus": "PASSING",
+  "buildStatus": "READY",
+  "monitoringMetrics": {
+    "realTime": [
+      "API Gateway requests/errors (5min)",
+      "Lambda invocations/duration/errors (5min)",
+      "DynamoDB read/write capacity (5min)",
+      "Active connections (1min)"
+    ],
+    "daily": [
+      "New user registrations",
+      "Listings created/expired",
+      "Push notifications sent",
+      "Cost breakdown by service"
+    ],
+    "weekly": [
+      "User retention cohorts",
+      "Geographic distribution",
+      "Feature adoption rates",
+      "Customer support tickets"
+    ]
+  },
+  "rolloutPlan": {
+    "phase1": {
+      "duration": "Week 1",
+      "scope": "Infrastructure deployment",
+      "criteria": "All endpoints < 1s, zero 5xx errors"
+    },
+    "phase2": {
+      "duration": "Week 2-3", 
+      "scope": "Limited beta (60 users, SF Bay Area)",
+      "criteria": "80% activation, 60% first listing, $2 cost/MAU"
+    },
+    "phase3": {
+      "duration": "Week 4-6",
+      "scope": "Public launch with scaling",
+      "criteria": "100 listings/week, 5 cities, 20% retention"
+    },
+    "phase4": {
+      "duration": "Week 7+",
+      "scope": "Growth and optimization",
+      "criteria": "1000 MAU, $1.50 cost/MAU, $5 revenue/user"
+    }
+  },
+  "alertThresholds": {
+    "technical": {
+      "errorRate": "> 2% for 5 minutes",
+      "responseTime": "> 1s for 10 minutes",
+      "lambdaErrors": "> 5 errors in 2 periods",
+      "dynamoThrottling": "Any throttling events"
+    },
+    "business": {
+      "costProjection": "> $150/month",
+      "userDropoff": "> 50% day-1 retention loss",
+      "apiUsage": "> 1M invocations/month",
+      "cleanupFailures": "Any failed cleanup jobs"
+    }
+  },
+  "complianceFeatures": {
+    "dataSubjectRights": {
+      "access": "API endpoint for data export",
+      "rectification": "User profile update functionality",
+      "erasure": "Account deletion with data cleanup",
+      "portability": "JSON data export format",
+      "objection": "Opt-out mechanisms"
+    },
+    "retentionPolicies": {
+      "devices": "90 days from last activity",
+      "listings": "30 days after expiration",
+      "logs": "30 days for debugging",
+      "backups": "7 days for recovery"
+    },
+    "securityMeasures": {
+      "encryption": "At rest and in transit",
+      "access": "IAM least privilege policies",
+      "audit": "CloudWatch logging for all operations",
+      "monitoring": "Real-time security alerts"
+    }
+  },
+  "costOptimization": {
+    "targets": {
+      "costPerMAU": "$1.50/month by month 3",
+      "monthlyBudget": "$100 initial, scaling with users",
+      "efficiency": "< 1M Lambda invocations/month"
+    },
+    "strategies": {
+      "dynamodb": "On-demand billing prevents overprovisioning",
+      "lambda": "Right-sized memory and timeout settings",
+      "cleanup": "Automated data lifecycle reduces storage costs",
+      "monitoring": "Real-time cost tracking and alerts"
+    }
+  },
+  "rollbackProcedures": {
+    "automaticTriggers": [
+      "Error rate > 5% for 10 minutes",
+      "Response time > 2s for 15 minutes", 
+      "DynamoDB throttling events",
+      "Lambda timeout rate > 10%"
+    ],
+    "manualProcess": [
+      "Disable new user registrations",
+      "Switch API Gateway to maintenance mode",
+      "Rollback Lambda functions to previous version",
+      "Restore DynamoDB from point-in-time backup",
+      "Notify users via status page"
+    ]
+  },
+  "nextSteps": [
+    "Implement real-time cost anomaly detection",
+    "Add multi-region disaster recovery",
+    "Implement automated security scanning",
+    "Add performance optimization based on usage patterns",
+    "Implement advanced analytics and business intelligence",
+    "Add compliance automation for additional jurisdictions"
+  ]
+}

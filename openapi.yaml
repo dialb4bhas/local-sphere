@@ -1,0 +1,210 @@
+openapi: 3.0.3
+info:
+  title: Home Business Marketplace API
+  version: 1.0.0
+  description: Map-first local home-business marketplace API
+servers:
+  - url: https://api.homebusiness.local/v1
+paths:
+  /listings:
+    post:
+      summary: Create a new business listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateListingRequest'
+            example:
+              title: "Local Bakery"
+              description: "Fresh bread and pastries daily"
+              price: 25.99
+              lat: 37.7749
+              lon: -122.4194
+              images: ["https://example.com/bakery1.jpg", "https://example.com/bakery2.jpg"]
+      responses:
+        '201':
+          description: Listing created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Listing'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      summary: Get listings by bounding box
+      parameters:
+        - name: bbox
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: '^-?\d+\.?\d*,-?\d+\.?\d*,-?\d+\.?\d*,-?\d+\.?\d*$'
+          example: "-122.5194,37.7049,-122.3594,37.8349"
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        '200':
+          description: List of business listings
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListingsResponse'
+        '400':
+          description: Invalid bounding box or page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /devices:
+    post:
+      summary: Register or update device
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceRequest'
+            example:
+              deviceId: "device-123-abc"
+              userId: "user-456-def"
+              pushToken: "fcm-token-xyz"
+              lat: 37.7749
+              lon: -122.4194
+              platform: "ios"
+      responses:
+        '200':
+          description: Device registered/updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+        '400':
+          description: Invalid device data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    CreateListingRequest:
+      type: object
+      required: [title, description, price, lat, lon]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          minLength: 1
+          maxLength: 500
+        price:
+          type: number
+          minimum: 0
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lon:
+          type: number
+          minimum: -180
+          maximum: 180
+        images:
+          type: array
+          items:
+            type: string
+            format: uri
+          maxItems: 10
+    Listing:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        price:
+          type: number
+        lat:
+          type: number
+        lon:
+          type: number
+        images:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+    ListingsResponse:
+      type: object
+      properties:
+        listings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Listing'
+        page:
+          type: integer
+        totalPages:
+          type: integer
+        total:
+          type: integer
+    DeviceRequest:
+      type: object
+      required: [deviceId, userId, pushToken, lat, lon, platform]
+      properties:
+        deviceId:
+          type: string
+          minLength: 1
+        userId:
+          type: string
+          minLength: 1
+        pushToken:
+          type: string
+          minLength: 1
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lon:
+          type: number
+          minimum: -180
+          maximum: 180
+        platform:
+          type: string
+          enum: [ios, android, web]
+    Device:
+      type: object
+      properties:
+        deviceId:
+          type: string
+        userId:
+          type: string
+        pushToken:
+          type: string
+        lat:
+          type: number
+        lon:
+          type: number
+        platform:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string

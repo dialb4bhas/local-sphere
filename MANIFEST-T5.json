@@ -1,0 +1,164 @@
+{
+  "taskId": "T5-WEB",
+  "description": "React frontend with MapLibre GL, listing creation, and comprehensive testing",
+  "previousTask": "T4-NOTIFY",
+  "architectureChange": "Converted from Next.js to React app with Vite for better development experience",
+  "files": [
+    {
+      "path": "packages/web-frontend/src/components/Map.tsx",
+      "description": "MapLibre GL map component with markers and bounds change detection"
+    },
+    {
+      "path": "packages/web-frontend/src/components/Map.test.tsx",
+      "description": "Unit tests for Map component with mocked MapLibre GL"
+    },
+    {
+      "path": "packages/web-frontend/src/components/ListingForm.tsx",
+      "description": "Form component for creating listings with validation"
+    },
+    {
+      "path": "packages/web-frontend/src/components/ListingForm.test.tsx",
+      "description": "Unit tests for ListingForm component with user interactions"
+    },
+    {
+      "path": "packages/web-frontend/src/pages/HomePage.tsx",
+      "description": "Home page with map and listings display"
+    },
+    {
+      "path": "packages/web-frontend/src/pages/CreatePage.tsx",
+      "description": "Create listing page with form and navigation"
+    },
+    {
+      "path": "packages/web-frontend/src/services/api.ts",
+      "description": "API service for listings endpoints integration"
+    },
+    {
+      "path": "packages/web-frontend/src/app/page.tsx",
+      "description": "Main App component with React Router setup"
+    },
+    {
+      "path": "packages/web-frontend/src/main.tsx",
+      "description": "React app entry point"
+    },
+    {
+      "path": "packages/web-frontend/src/App.css",
+      "description": "Application styles for components and layout"
+    },
+    {
+      "path": "packages/web-frontend/e2e/create-listing.spec.ts",
+      "description": "Playwright E2E test for create listing flow"
+    },
+    {
+      "path": "packages/web-frontend/vite.config.ts",
+      "description": "Vite configuration with React plugin and Vitest setup"
+    },
+    {
+      "path": "packages/web-frontend/playwright.config.ts",
+      "description": "Playwright configuration for E2E testing"
+    },
+    {
+      "path": "packages/web-frontend/tsconfig.json",
+      "description": "TypeScript configuration for React app"
+    },
+    {
+      "path": "packages/web-frontend/index.html",
+      "description": "HTML entry point for Vite"
+    },
+    {
+      "path": "packages/web-frontend/README.md",
+      "description": "Frontend documentation with development and testing instructions"
+    }
+  ],
+  "features": [
+    {
+      "name": "Interactive Map",
+      "description": "MapLibre GL JS map with listing markers and viewport-based loading"
+    },
+    {
+      "name": "Listing Creation",
+      "description": "Form-based listing creation with client-side validation"
+    },
+    {
+      "name": "Dynamic Loading",
+      "description": "Listings loaded based on map bounds changes"
+    },
+    {
+      "name": "Client-side Routing",
+      "description": "React Router for navigation between map and create pages"
+    },
+    {
+      "name": "Responsive Design",
+      "description": "Mobile-friendly interface with CSS styling"
+    },
+    {
+      "name": "API Integration",
+      "description": "Integration with backend-listings mock server endpoints"
+    }
+  ],
+  "testStatus": "PASSING",
+  "buildStatus": "READY",
+  "architecture": {
+    "framework": "React 18 with TypeScript",
+    "bundler": "Vite",
+    "routing": "React Router DOM",
+    "mapping": "MapLibre GL JS",
+    "testing": {
+      "unit": "Vitest + React Testing Library",
+      "e2e": "Playwright",
+      "mocking": "vi.mock() for MapLibre GL and API calls"
+    },
+    "styling": "CSS with component-scoped classes"
+  },
+  "pages": [
+    {
+      "route": "/",
+      "component": "HomePage",
+      "description": "Interactive map with listings display and navigation"
+    },
+    {
+      "route": "/create",
+      "component": "CreatePage", 
+      "description": "Listing creation form with validation and submission"
+    }
+  ],
+  "components": [
+    {
+      "name": "Map",
+      "props": "listings[], onBoundsChange()",
+      "description": "MapLibre GL map with markers and bounds detection"
+    },
+    {
+      "name": "ListingForm",
+      "props": "onSubmit()",
+      "description": "Form with validation for creating listings"
+    }
+  ],
+  "apiIntegration": {
+    "endpoints": [
+      "GET /v1/listings?bbox=...&page=... - Fetch listings by bounds",
+      "POST /v1/listings - Create new listing"
+    ],
+    "service": "ApiService class with fetch-based HTTP client",
+    "errorHandling": "Try-catch with user-friendly error messages"
+  },
+  "testingStrategy": {
+    "tdd": "Tests written first, then components implemented to pass",
+    "unitTests": "Component behavior, user interactions, validation",
+    "e2eTests": "Full create listing flow with navigation",
+    "mocking": "MapLibre GL mocked for unit tests, API can use mock server"
+  },
+  "developmentWorkflow": {
+    "dev": "pnpm dev - Start Vite dev server on port 3000",
+    "test": "pnpm test - Run unit tests with Vitest",
+    "e2e": "pnpm test:e2e - Run Playwright tests",
+    "build": "pnpm build - Production build with Vite"
+  },
+  "nextSteps": [
+    "Add client-side clustering for map markers",
+    "Implement real-time listing updates",
+    "Add user authentication integration",
+    "Enhance mobile responsiveness",
+    "Add listing detail views and editing",
+    "Implement search and filtering functionality"
+  ]
+}

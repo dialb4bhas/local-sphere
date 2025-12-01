@@ -1,0 +1,638 @@
+{
+  "project": "LocalSphere - Hyper-Local Discovery Platform",
+  "version": "1.0.0",
+  "phase": "T10-COMPLETE-MVP",
+  "description": "Complete MVP with Apple-style UX, waitlist system, dual-audience pitch pages, and full backend infrastructure",
+  "timestamp": "2025-01-XX",
+  "status": "Ready for Launch",
+
+  "executive_summary": {
+    "vision": "Democratize local commerce by making every neighborhood business discoverable within walking distance",
+    "mission": "Connect people with everything happening in their immediate neighborhood - no algorithms, no ads, just proximity",
+    "unique_value": [
+      "Proximity is the algorithm - walking distance wins over marketing budget",
+      "Affordable digital presence for small businesses ($0-$29/mo vs $5K websites)",
+      "Discover hidden gems in your neighborhood",
+      "Level playing field for new businesses vs established chains",
+      "Real-time notifications for local opportunities"
+    ],
+    "target_market": "$2.3T local services market, 67% prefer supporting local businesses"
+  },
+
+  "architecture": {
+    "frontend": {
+      "framework": "React 18 + Vite",
+      "styling": "Custom CSS (Apple-inspired dark theme)",
+      "animations": "Framer Motion",
+      "maps": "MapLibre GL JS with OpenStreetMap tiles",
+      "routing": "React Router v6",
+      "deployment": "S3 + CloudFront (static site)",
+      "cost": "$1-5/month"
+    },
+    "backend": {
+      "runtime": "Node.js 18 + TypeScript",
+      "api": "API Gateway + Lambda",
+      "database": "DynamoDB (on-demand)",
+      "notifications": "SNS (replaced deprecated Pinpoint)",
+      "geospatial": "H3 spatial indexing",
+      "queue": "SQS for event processing"
+    },
+    "infrastructure": {
+      "iac": "AWS CDK v2 (TypeScript)",
+      "monitoring": "CloudWatch + Budgets",
+      "cicd": "GitHub Actions (planned)",
+      "environments": "dev, test, stage, prod, backup"
+    }
+  },
+
+  "categories": {
+    "active": [
+      {
+        "id": "happy-hour",
+        "name": "Happy Hour",
+        "icon": "🍹",
+        "color": "#FF6B35",
+        "use_case": "Local deals and specials"
+      },
+      {
+        "id": "home-business",
+        "name": "Home Business",
+        "icon": "🏠",
+        "color": "#0066CC",
+        "use_case": "Support local entrepreneurs"
+      },
+      {
+        "id": "kids-preneur",
+        "name": "Kids-preneur",
+        "icon": "👶",
+        "color": "#9B59B6",
+        "use_case": "Empower young entrepreneurs"
+      },
+      {
+        "id": "garage-sales",
+        "name": "Garage Sales",
+        "icon": "🏷️",
+        "color": "#27AE60",
+        "use_case": "Find neighborhood treasures"
+      },
+      {
+        "id": "food-trucks",
+        "name": "Food Trucks",
+        "icon": "🚚",
+        "color": "#E74C3C",
+        "use_case": "Track mobile food vendors"
+      },
+      {
+        "id": "tutoring",
+        "name": "Tutoring",
+        "icon": "📚",
+        "color": "#16A085",
+        "use_case": "Local tutors and lessons"
+      }
+    ],
+    "commented_out": [
+      "farmers-market",
+      "pet-services",
+      "fitness",
+      "handyman",
+      "events",
+      "lost-found"
+    ],
+    "expansion_ready": "8 additional categories ready to activate in categoryConfig.ts"
+  },
+
+  "pages": {
+    "/": {
+      "name": "Landing Page",
+      "purpose": "Immersive scroll experience introducing LocalSphere",
+      "sections": [
+        "Hero with animated gradient orbs",
+        "Category cards (6 active use cases)",
+        "How it works (3 steps)",
+        "CTA to explore or join waitlist"
+      ],
+      "style": "Apple-inspired dark theme with smooth animations"
+    },
+    "/explore": {
+      "name": "Map View",
+      "purpose": "Browse all categories on interactive map",
+      "features": [
+        "User location detection",
+        "OpenStreetMap tiles with street names",
+        "5km radius focus",
+        "Real-time area name display",
+        "Custom markers with popups"
+      ]
+    },
+    "/pitch": {
+      "name": "For Business",
+      "purpose": "Pitch to merchants and entrepreneurs",
+      "key_messages": [
+        "Digital divide: $5K websites, $2K/mo ads - unaffordable",
+        "Hidden gems: Amazing services exist but invisible",
+        "Level playing field: Proximity > marketing budget",
+        "Solution: Digital presence for price of coffee/month",
+        "Revenue model: Free, Pro ($29/mo), Enterprise (custom)"
+      ],
+      "sections": [
+        "Problem statement with stats",
+        "Affordability barrier",
+        "Hidden gems discovery",
+        "Level playing field comparison",
+        "12 category showcase",
+        "Pricing tiers",
+        "CTA to join waitlist"
+      ]
+    },
+    "/for-users": {
+      "name": "For You",
+      "purpose": "Show users how LocalSphere transforms daily life",
+      "key_messages": [
+        "Daily routine transformation (8am coffee, 12:30pm lunch, 5pm happy hour)",
+        "Why visit often: Real-time opportunities, hyper-convenient, save time",
+        "Smart notifications: Not spam, just serendipity",
+        "Entrepreneurial inspiration: See neighbors succeed, start your own",
+        "Community impact: 3x more likely to know neighbors, $67/week saved"
+      ],
+      "sections": [
+        "Daily scenarios (4 time-based examples)",
+        "Benefits grid (4 reasons to visit often)",
+        "Notification examples (3 real-world samples)",
+        "Inspiration journey (consumer to creator)",
+        "Community stats",
+        "CTA to get notified"
+      ]
+    },
+    "/join": {
+      "name": "Waitlist Signup",
+      "purpose": "Capture early interest with minimal friction",
+      "flow": "Single-page immersive form (multi-step saved in JoinPageDetailed.tsx for future)",
+      "fields": [
+        "Category selection (required)",
+        "Name (optional)",
+        "Email OR Phone (at least one required)"
+      ],
+      "backend": "POST /v1/waitlist → DynamoDB + SNS notification",
+      "success_state": "Celebratory animation with gradient text"
+    },
+    "/[category]": {
+      "name": "Category Pages",
+      "purpose": "Filtered map view for specific use case",
+      "examples": [
+        "/happy-hour",
+        "/home-business",
+        "/kids-preneur",
+        "/garage-sales",
+        "/food-trucks",
+        "/tutoring"
+      ],
+      "features": [
+        "Category-specific header with gradient",
+        "Filtered listings on map",
+        "Back to home navigation",
+        "Empty state messaging"
+      ]
+    }
+  },
+
+  "backend_services": {
+    "listings": {
+      "package": "backend-listings",
+      "endpoints": [
+        "POST /v1/listings - Create listing",
+        "GET /v1/listings?bbox=... - Get listings in bounding box"
+      ],
+      "database": "ListingsTable (listingId, category, title, description, price, lat, lon, h3Cell, images, createdAt)",
+      "features": ["H3 geospatial indexing", "Bbox filtering", "Category filtering"]
+    },
+    "devices": {
+      "package": "backend-devices",
+      "endpoints": ["POST /v1/devices - Register device"],
+      "database": "DeviceTable (deviceId, userId, pushToken, lat, lon, h3Cell, platform, lastSeen)",
+      "features": ["H3 kRing proximity search", "Device registration", "Nearby device discovery"]
+    },
+    "notifications": {
+      "package": "backend-notifications",
+      "purpose": "Event-driven push notifications",
+      "trigger": "SQS events from listing creation",
+      "features": [
+        "SNS publishing (replaced Pinpoint)",
+        "Rate limiting (3 per device per 24h)",
+        "Nearby device targeting via H3"
+      ]
+    },
+    "waitlist": {
+      "package": "backend-waitlist",
+      "endpoints": ["POST /v1/waitlist - Submit waitlist signup"],
+      "database": "WaitlistTable (entryId, category, name, email, phone, createdAt)",
+      "features": [
+        "DynamoDB storage",
+        "SNS notification on signup",
+        "DynamoDB Streams for additional processing",
+        "Email/SMS notifications to admin"
+      ]
+    }
+  },
+
+  "infrastructure_stacks": {
+    "WaitlistStack": {
+      "resources": [
+        "DynamoDB Table (WaitlistTable)",
+        "SNS Topic (localsphere-waitlist)",
+        "Lambda (WaitlistFunction)",
+        "Lambda (StreamProcessor)",
+        "Email/SMS subscriptions"
+      ]
+    },
+    "ListingsTable": {
+      "resources": ["DynamoDB Table with H3 indexing"]
+    },
+    "DeviceTable": {
+      "resources": ["DynamoDB Table with H3 indexing"]
+    },
+    "ApiGateway": {
+      "resources": [
+        "REST API with CORS",
+        "Routes: /v1/listings, /v1/devices, /v1/waitlist"
+      ]
+    },
+    "Monitoring": {
+      "resources": [
+        "CloudWatch Dashboard",
+        "Budget alerts",
+        "Lambda metrics",
+        "DynamoDB metrics"
+      ]
+    },
+    "Cleanup": {
+      "resources": [
+        "Scheduled Lambda for data retention",
+        "EventBridge rules"
+      ]
+    }
+  },
+
+  "key_design_decisions": {
+    "apple_style_ux": {
+      "rationale": "Premium feel attracts both users and merchants, differentiates from competitors",
+      "implementation": [
+        "Dark theme with gradient orbs",
+        "Large bold typography with gradient text",
+        "Smooth 60fps animations (Framer Motion)",
+        "Glassmorphism effects",
+        "Immersive scroll storytelling",
+        "Minimal, clean interfaces"
+      ]
+    },
+    "location_first": {
+      "rationale": "Core value prop is proximity, not search algorithms",
+      "implementation": [
+        "Request user location on load",
+        "Center map on user's actual location",
+        "5km radius focus (walking distance)",
+        "Display current area name",
+        "No global search, only nearby"
+      ]
+    },
+    "dual_audience": {
+      "rationale": "Need both supply (merchants) and demand (users) for marketplace",
+      "implementation": [
+        "/pitch - For Business (merchant value prop)",
+        "/for-users - For You (user value prop)",
+        "Separate messaging for each audience",
+        "Both lead to same waitlist"
+      ]
+    },
+    "simplified_waitlist": {
+      "rationale": "Maximize signups, minimize friction during MVP phase",
+      "implementation": [
+        "Single-page form (not multi-step)",
+        "Minimal fields (category + contact)",
+        "Multi-step flow saved for future (JoinPageDetailed.tsx)",
+        "Can activate detailed flow when need to qualify/limit signups"
+      ]
+    },
+    "sns_over_pinpoint": {
+      "rationale": "Pinpoint deprecated, SNS is actively maintained",
+      "implementation": [
+        "Replaced Pinpoint with SNS",
+        "Topic-based publishing",
+        "Platform endpoints for mobile push",
+        "Email/SMS subscriptions for admin"
+      ]
+    },
+    "static_site_deployment": {
+      "rationale": "Cheapest, fastest, most scalable for read-heavy MVP",
+      "implementation": [
+        "React + Vite → static build",
+        "S3 + CloudFront hosting",
+        "$1-5/month cost",
+        "No server management",
+        "Global CDN"
+      ]
+    }
+  },
+
+  "value_propositions": {
+    "for_merchants": {
+      "problems_solved": [
+        "Cannot afford $5K websites or $2K/mo Google Ads",
+        "Invisible online despite being next door",
+        "Cannot compete with big chains in search results",
+        "New businesses have no visibility"
+      ],
+      "solutions": [
+        "Digital presence for price of coffee/month",
+        "Equal visibility regardless of marketing budget",
+        "Proximity is the algorithm",
+        "New bakery has same reach as 20-year chain"
+      ],
+      "pricing": [
+        "Free: Basic listing, 5km radius",
+        "Pro ($29/mo): Featured placement, analytics, push notifications",
+        "Enterprise (custom): Multiple locations, API, white-label"
+      ]
+    },
+    "for_users": {
+      "problems_solved": [
+        "85% don't know what businesses exist within 1km",
+        "Drive miles for services available next door",
+        "Miss local deals and opportunities",
+        "Waste time and money on distant chains"
+      ],
+      "solutions": [
+        "Discover hidden gems in walking distance",
+        "Real-time notifications for local opportunities",
+        "Save $67/week on average",
+        "15min average walk to services",
+        "3x more likely to know neighbors"
+      ],
+      "daily_impact": [
+        "Morning: New bakery notification",
+        "Lunch: Food truck nearby",
+        "Evening: Happy hour deal",
+        "Weekend: Garage sales on your street"
+      ],
+      "inspiration": [
+        "See neighbors succeed as entrepreneurs",
+        "Realize your own skills have value",
+        "Start small with no website needed",
+        "Consumer to creator journey"
+      ]
+    }
+  },
+
+  "technical_highlights": {
+    "geospatial": {
+      "library": "H3 (Uber's hexagonal hierarchical spatial index)",
+      "resolution": "Level 9 (~0.1km² cells)",
+      "use_cases": [
+        "Efficient proximity queries",
+        "kRing search for nearby devices",
+        "Spatial indexing in DynamoDB"
+      ]
+    },
+    "map": {
+      "library": "MapLibre GL JS",
+      "tiles": "OpenStreetMap (CARTO Light basemap)",
+      "features": [
+        "Custom markers with hover effects",
+        "User location marker (red)",
+        "Navigation controls",
+        "Smooth zoom/pan",
+        "Street-level detail"
+      ]
+    },
+    "animations": {
+      "library": "Framer Motion",
+      "techniques": [
+        "Scroll-triggered animations (Intersection Observer)",
+        "Spring physics for interactions",
+        "Stagger animations for lists",
+        "Page transitions",
+        "Hover/tap feedback"
+      ]
+    },
+    "type_safety": {
+      "approach": "Zod schemas for runtime validation",
+      "shared_types": "packages/shared/src/types.ts",
+      "validation": "API requests, form submissions, database writes"
+    }
+  },
+
+  "deployment": {
+    "local_development": {
+      "mock_servers": [
+        "backend-listings: port 3001",
+        "backend-devices: port 3002",
+        "backend-waitlist: port 3003"
+      ],
+      "frontend": "port 3000 (Vite dev server)",
+      "commands": [
+        "pnpm install (root)",
+        "pnpm build (builds all packages)",
+        "pnpm dev (in each package)"
+      ]
+    },
+    "aws_deployment": {
+      "prerequisites": [
+        "AWS CLI v2",
+        "AWS CDK v2",
+        "Node.js 18+",
+        "pnpm 9+"
+      ],
+      "steps": [
+        "cd packages/infra",
+        "cdk bootstrap (first time)",
+        "cdk deploy --context notificationEmail=your@email.com",
+        "cd ../web-frontend && npm run build",
+        "aws s3 sync dist/ s3://localsphere-public/ --delete",
+        "aws cloudfront create-invalidation --distribution-id XXX --paths '/*'"
+      ],
+      "environments": {
+        "dev": "Development testing",
+        "test": "QA testing",
+        "stage": "Pre-production",
+        "prod": "Production",
+        "backup": "DR in different region"
+      }
+    }
+  },
+
+  "future_enhancements": {
+    "phase_2": [
+      "Admin panel for merchants (separate React app)",
+      "User accounts and authentication (Cognito)",
+      "Favorites and saved searches",
+      "Social sharing",
+      "Reviews and ratings"
+    ],
+    "phase_3": [
+      "Mobile app (React Native)",
+      "Advanced analytics dashboard",
+      "Payment processing",
+      "Booking/scheduling system",
+      "Multi-language support"
+    ],
+    "phase_4": [
+      "AI-powered recommendations",
+      "Community features (forums, events)",
+      "Loyalty programs",
+      "API for third-party integrations",
+      "White-label solution for cities"
+    ],
+    "category_expansion": [
+      "Activate 6 additional categories (farmers-market, pet-services, fitness, handyman, events, lost-found)",
+      "Add more categories based on user demand",
+      "Regional customization"
+    ],
+    "detailed_onboarding": [
+      "Activate JoinPageDetailed.tsx when need to qualify signups",
+      "Multi-step form with business details, location, verification",
+      "Use when waitlist is large and need to prioritize"
+    ]
+  },
+
+  "metrics_to_track": {
+    "mvp_launch": [
+      "Waitlist signups (target: 1000 in first month)",
+      "Category distribution (which use cases resonate)",
+      "Geographic distribution (where is demand)",
+      "Email vs phone preference",
+      "Page views and time on site",
+      "Bounce rate on pitch pages"
+    ],
+    "post_launch": [
+      "Daily active users",
+      "Listings created per day",
+      "Searches per user",
+      "Conversion: visitor → signup → active user",
+      "Retention (D1, D7, D30)",
+      "Revenue per merchant",
+      "Customer acquisition cost"
+    ]
+  },
+
+  "go_to_market": {
+    "phase_1_waitlist": {
+      "channels": [
+        "Local Facebook groups",
+        "Nextdoor posts",
+        "Community bulletin boards",
+        "Local business associations",
+        "Word of mouth"
+      ],
+      "messaging": "Be first to discover what's happening in your neighborhood"
+    },
+    "phase_2_soft_launch": {
+      "approach": "Single neighborhood pilot",
+      "goals": [
+        "Validate product-market fit",
+        "Refine UX based on real usage",
+        "Build case studies",
+        "Generate testimonials"
+      ]
+    },
+    "phase_3_expansion": {
+      "strategy": "Neighborhood by neighborhood",
+      "focus": "Dense urban areas first",
+      "partnerships": "Local chambers of commerce, BIDs"
+    }
+  },
+
+  "files_structure": {
+    "packages/web-frontend/src/": {
+      "pages/": [
+        "LandingPage.tsx - Immersive scroll intro",
+        "ExplorePage.tsx - All categories map",
+        "PitchPage.tsx - For Business pitch",
+        "ForUsersPage.tsx - For You benefits",
+        "JoinPage.tsx - Simplified waitlist form",
+        "JoinPageDetailed.tsx - Multi-step (future use)",
+        "HappyHourPage.tsx - Category page",
+        "HomeBusinessPage.tsx - Category page",
+        "KidsPreneurPage.tsx - Category page",
+        "GarageSalesPage.tsx - Category page",
+        "CreatePage.tsx - Create listing (admin)"
+      ],
+      "components/": [
+        "Header.tsx - Navigation",
+        "Hero.tsx - Animated hero section",
+        "CategoryCard.tsx - Category cards",
+        "ScrollSection.tsx - Scroll animations",
+        "HowItWorks.tsx - 3-step guide",
+        "CategoryPage.tsx - Template for category views",
+        "Map.tsx - MapLibre integration"
+      ],
+      "utils/": [
+        "categoryConfig.ts - Category definitions"
+      ]
+    },
+    "packages/backend-*/": {
+      "structure": [
+        "src/handler.ts - Business logic",
+        "src/index.ts - Lambda entry point",
+        "src/mock-server.ts - Local testing",
+        "package.json - Dependencies",
+        "tsconfig.json - TypeScript config"
+      ]
+    },
+    "packages/infra/src/": {
+      "stacks": [
+        "home-business-stack.ts - Main stack",
+        "waitlist-stack.ts - Waitlist infrastructure",
+        "listings-table.ts - Listings DynamoDB",
+        "device-table.ts - Devices DynamoDB",
+        "api-gateway.ts - API Gateway",
+        "lambda-functions.ts - Lambda definitions",
+        "notifications.ts - SNS setup",
+        "monitoring.ts - CloudWatch",
+        "budget.ts - Cost alerts",
+        "cleanup-lambda.ts - Data retention"
+      ]
+    }
+  },
+
+  "important_notes": {
+    "for_future_llms": [
+      "Multi-step waitlist flow is in JoinPageDetailed.tsx - activate by swapping routes when need to qualify signups",
+      "6 categories active, 6 more commented out in categoryConfig.ts - easy to expand",
+      "Pinpoint replaced with SNS - do not revert to Pinpoint",
+      "Map uses OpenStreetMap tiles - free, no API key needed",
+      "Static site deployment to S3 - cheapest option, do not suggest server-side rendering",
+      "Apple-style UX is core differentiator - maintain dark theme, animations, premium feel",
+      "Dual audience (users + merchants) - both pages lead to same waitlist",
+      "Location-first design - always request user location, 5km radius focus",
+      "H3 geospatial indexing - efficient proximity queries, do not replace with naive distance calculations"
+    ],
+    "cost_optimization": [
+      "DynamoDB on-demand pricing - only pay for what you use",
+      "Lambda cold starts acceptable for MVP - optimize later if needed",
+      "S3 + CloudFront cheaper than Amplify or Vercel",
+      "SNS cheaper than third-party notification services",
+      "No RDS - DynamoDB sufficient for MVP"
+    ],
+    "security_considerations": [
+      "API Gateway has CORS configured for * - lock down in production",
+      "No authentication on public endpoints - add Cognito for user features",
+      "Rate limiting in notification service - prevent spam",
+      "Input validation with Zod - prevent injection attacks",
+      "Environment variables for secrets - never hardcode"
+    ]
+  },
+
+  "success_criteria": {
+    "mvp_complete": "✅ All features implemented and tested",
+    "ready_for_launch": [
+      "✅ Waitlist system functional",
+      "✅ Dual-audience pitch pages complete",
+      "✅ Apple-style UX polished",
+      "✅ Backend infrastructure deployed",
+      "✅ Monitoring and alerts configured",
+      "⏳ Domain purchased and configured",
+      "⏳ Email/SMS notifications tested",
+      "⏳ Analytics tracking added",
+      "⏳ Legal pages (privacy, terms) created"
+    ]
+  }
+}

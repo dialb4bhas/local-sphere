@@ -1,0 +1,332 @@
+{
+  "projectMetadata": {
+    "title": "Home Business Marketplace - Full Stack Development",
+    "description": "Map-first local home-business marketplace built with modern serverless architecture",
+    "duration": "7 tasks completed iteratively with TDD approach",
+    "techStack": {
+      "backend": "Node.js 18+, TypeScript, AWS Lambda, DynamoDB",
+      "infrastructure": "AWS CDK (TypeScript)",
+      "api": "OpenAPI v3 contract-first",
+      "frontend": "React (Vite), TypeScript, MapLibre GL JS",
+      "testing": "Jest, Supertest, React Testing Library, Playwright",
+      "tools": "ESLint, Prettier, pnpm workspaces"
+    },
+    "constraints": [
+      "No proprietary libraries; prefer OSS equivalents",
+      "Keep code modular for independent teams",
+      "Every code artifact must come with tests and a manifest",
+      "TDD approach throughout"
+    ]
+  },
+  "tasks": [
+    {
+      "taskId": "T0-BOOT",
+      "userPrompt": {
+        "title": "Create monorepo layout",
+        "description": "You are building the codebase for a map-first local home-business marketplace. Create a multi-repo-friendly monorepo layout (pnpm or yarn workspaces) with minimal packages: packages/infra (CDK TypeScript skeleton), packages/backend-listings (Lambda HTTP skeleton), packages/backend-devices (Lambda device/location skeleton), packages/backend-notifications (Lambda Pinpoint skeleton), packages/web-frontend (Next.js app starter), packages/shared (shared types, h3 utilities, dto schemas), .github/workflows/ci.yml (run tests, lint, build), README.md at root describing the repos and dev workflow, MANIFEST.json describing files and next steps.",
+        "tddRules": "For this task, create failing smoke tests that assert the packages build and tests run (e.g., `pnpm -w test` should fail initially). Add the CI workflow but do not attempt to run it here. Return a MANIFEST.json listing created files and one-line descriptions.",
+        "deliverables": ["file tree (list)", "created files (with basic placeholders)", "failing tests (so CI fails until later)", "MANIFEST.json"],
+        "acceptanceCriteria": "`MANIFEST.json` present, The repo layout is clear, CI YAML present, and at least one failing test exists per package."
+      },
+      "myResponse": {
+        "summary": "Task T0-BOOT Complete",
+        "deliverables": [
+          "✅ Multi-repo monorepo layout with pnpm workspaces",
+          "✅ 6 packages: infra, backend-listings, backend-devices, backend-notifications, web-frontend, shared",
+          "✅ Failing tests in each package (TDD approach)",
+          "✅ CI workflow configured",
+          "✅ README.md with architecture and workflow",
+          "✅ MANIFEST.json with complete file listing"
+        ],
+        "keyFeatures": [
+          "pnpm workspaces configuration",
+          "Intentionally failing tests for TDD",
+          "GitHub Actions CI workflow",
+          "Modular package structure for independent teams"
+        ],
+        "testStatus": "All packages have intentionally failing tests (expect(false).toBe(true)) to follow TDD approach. Running `pnpm test` will fail until implementations are added."
+      }
+    },
+    {
+      "taskId": "T1-API",
+      "userPrompt": {
+        "title": "OpenAPI v3 specs and mock servers",
+        "description": "Write OpenAPI v3 specs for: POST /v1/listings (create listing) -> body: title, description, price, lat, lon, images[]; GET /v1/listings?bbox=minLon,minLat,maxLon,maxLat&page=; POST /v1/devices (register/update device) -> deviceId, userId, pushToken, lat, lon, platform. For each endpoint supply: request/response schemas, error responses, minimal example payloads. Implement a mock server (e.g., Prism or a tiny Express mock) that serves those endpoints with canned responses.",
+        "tddRules": "Write tests (Supertest) that call the mock endpoints and assert schema compliance and examples. Initially tests should fail (if the server not implemented), then implement mock server to make them pass.",
+        "deliverables": ["openapi.yaml", "packages/backend-listings/mock-server + tests", "create a new MANIFEST-T1.json with files and tests added"],
+        "acceptanceCriteria": "Tests in this package pass locally (unit tests run and pass), openapi.yaml exists and is referenced in README"
+      },
+      "myResponse": {
+        "summary": "Task T1-API Complete",
+        "deliverables": [
+          "✅ OpenAPI v3 specification (openapi.yaml) with complete schemas and examples",
+          "✅ Mock servers for listings and devices APIs with Express",
+          "✅ TDD implementation - tests written first, then mock servers to make them pass",
+          "✅ Schema validation in mock servers matching OpenAPI spec",
+          "✅ MANIFEST-T1.json with complete file listing"
+        ],
+        "apiEndpoints": [
+          "POST /v1/listings - Create business listing with validation",
+          "GET /v1/listings?bbox=...&page=... - Get listings by bounding box",
+          "POST /v1/devices - Register/update device with location"
+        ],
+        "keyFeatures": [
+          "Request/response validation matching OpenAPI schemas",
+          "Error responses with proper HTTP status codes",
+          "Minimal example payloads in OpenAPI spec",
+          "Mock data for testing",
+          "TypeScript configurations for type safety"
+        ],
+        "testStatus": "All mock server tests now pass with proper schema validation and error handling."
+      }
+    },
+    {
+      "taskId": "T2-LISTINGS",
+      "userPrompt": {
+        "title": "Implement backend-listings with DynamoDB",
+        "description": "Implement packages/backend-listings to: Use the OpenAPI contract for POST/GET; Store listings in DynamoDB table (table name: ListingsTable) with primary key listingId and attributes lat, lon, h3Cell, title, createdAt; Use H3 library to compute h3Cell at precision 9. TDD: 1) Add unit tests (Jest) that assert: POST /v1/listings validates payload and returns 201 with stored id, GET /v1/listings?bbox returns listings within bbox 2) Tests should be written first (failing), then implement Lambdas and helper libs to pass them. 3) Use dependency injection so DynamoDB client can be mocked for unit tests. Provide an integration test that runs against localstack (sketch or docker-compose file).",
+        "deliverables": ["Lambda handlers (TypeScript)", "DynamoDB table CDK construct stub in packages/infra", "Unit & integration tests", "README with how to run tests locally (including localstack)", "Updated MANIFEST.json"],
+        "acceptanceCriteria": "Unit tests pass with mocks, Integration test demonstrates storing & retrieving in localstack (can be run locally), Code structured for separate team ownership"
+      },
+      "myResponse": {
+        "summary": "Task T2-LISTINGS Complete",
+        "deliverables": [
+          "✅ Lambda handlers with DynamoDB integration and dependency injection",
+          "✅ Unit tests with mocked DynamoDB client (TDD approach)",
+          "✅ Integration tests with LocalStack for end-to-end validation",
+          "✅ CDK construct for DynamoDB table with H3 geospatial indexing",
+          "✅ README with local testing instructions",
+          "✅ Updated MANIFEST with complete documentation"
+        ],
+        "keyFeatures": [
+          "POST /v1/listings - Creates listings with H3 cell computation at precision 9",
+          "GET /v1/listings - Queries by bounding box with pagination",
+          "DynamoDB Table - ListingsTable with listingId primary key and H3CellIndex GSI",
+          "Validation - Zod schemas for request/response validation",
+          "Dependency Injection - Handlers accept DynamoDB client for easy testing"
+        ],
+        "architecture": {
+          "database": "ListingsTable with listingId primary key and H3CellIndex GSI",
+          "handlers": "createListing: POST /v1/listings, getListings: GET /v1/listings",
+          "geospatial": "H3 precision 9 for spatial indexing"
+        },
+        "testStatus": "Unit Tests: pnpm test (mocked DynamoDB), Integration Tests: pnpm test:integration (requires LocalStack)"
+      }
+    },
+    {
+      "taskId": "T3-DEVICES",
+      "userPrompt": {
+        "title": "Implement backend-devices with H3 proximity search",
+        "description": "Create packages/backend-devices: DynamoDB DeviceTable with PK deviceId; attributes: userId, h3Cell, pushToken, lastSeen; Lambda endpoint to accept device registration (POST /v1/devices) (auth mocked); Utility to compute kRing for a radius and find candidate devices: given lat/lon + radiusKm -> compute h3Cell -> kRing -> query DeviceTable in parallel. TDD: Write unit tests for the kRing calculation & device query logic (mock DynamoDB); Add an integration test that seeds DeviceTable in localstack and queries for nearby devices.",
+        "deliverables": ["Lambda device handler + unit tests", "helper h3 util and its tests", "integration test skeleton and instructions", "updated MANIFEST.json"],
+        "acceptanceCriteria": "Unit tests green, Integration test runnable locally, Library usable by notifications service"
+      },
+      "myResponse": {
+        "summary": "Task T3-DEVICES Complete",
+        "deliverables": [
+          "✅ Device registration handler with H3 indexing and validation",
+          "✅ Nearby device search service using H3 kRing algorithm",
+          "✅ Unit tests with mocked DynamoDB (TDD approach)",
+          "✅ Integration tests with LocalStack device seeding and queries",
+          "✅ H3 utility functions with comprehensive test coverage",
+          "✅ CDK construct for DeviceTable with optimized indexes",
+          "✅ README with usage instructions for notifications service",
+          "✅ Updated MANIFEST with integration documentation"
+        ],
+        "keyFeatures": [
+          "POST /v1/devices - Device registration with H3 cell computation",
+          "findNearbyDevices() - Radius-based device discovery using H3 kRing",
+          "Parallel H3 queries - Query multiple H3 cells simultaneously for performance",
+          "DynamoDB indexes - H3CellIndex and UserIndex for efficient queries",
+          "Notifications integration - Exportable service functions"
+        ],
+        "h3Features": [
+          "kRing algorithm - Find all H3 cells within radius",
+          "Parallel queries - Query all cells in kRing simultaneously",
+          "Resolution 9 - ~0.5km per H3 cell for optimal granularity",
+          "Distance calculation - H3 grid distance between cells"
+        ],
+        "integrationUsage": "import { findNearbyDevices } from '@home-business/backend-devices'; const devices = await findNearbyDevices(37.7749, -122.4194, 5.0, dynamoClient);"
+      }
+    },
+    {
+      "taskId": "T4-NOTIFY",
+      "userPrompt": {
+        "title": "Event-driven notifications with Pinpoint",
+        "description": "Create packages/backend-notifications: Lambda that subscribes to an event (simulate EventBridge/SNS); On event, compute target device list via packages/backend-devices utils; Send push messages via a Pinpoint client; for tests, mock Pinpoint and assert message payloads (title, body, data with listingId); Add rate-limiting logic and per-device dedupe (max 3 pushes per device per 24h) (in-memory store mocked for tests or use DynamoDB counter with TTL). TDD: Unit tests for event handling, payload composition and rate limit; Integration test that simulates event and checks mock Pinpoint calls.",
+        "deliverables": ["notifications lambda + tests", "sample event JSON", "updated MANIFEST.json"],
+        "acceptanceCriteria": "Unit tests pass, Notification payload shape matches acceptance format"
+      },
+      "myResponse": {
+        "summary": "Task T4-NOTIFY Complete",
+        "deliverables": [
+          "✅ Notification Lambda with SQS event processing and dependency injection",
+          "✅ Pinpoint integration for iOS/Android push notifications",
+          "✅ Rate limiting with 3 notifications per device per 24h limit",
+          "✅ Unit tests with mocked Pinpoint and rate limiting validation",
+          "✅ Integration tests with payload verification and rate limit testing",
+          "✅ Sample event JSON for testing notification processing",
+          "✅ Updated MANIFEST with complete architecture documentation"
+        ],
+        "keyFeatures": [
+          "Event Processing - SQS handler with Zod validation",
+          "Device Targeting - H3-based proximity search using backend-devices service",
+          "Push Delivery - AWS Pinpoint with GCM/APNS support",
+          "Rate Limiting - In-memory store with TTL (3 notifications/24h per device)",
+          "Payload Validation - Structured notification format with listingId"
+        ],
+        "notificationFlow": [
+          "Event Reception → Lambda receives SQS event",
+          "Device Discovery → Find nearby devices using H3 kRing",
+          "Rate Limiting → Check per-device notification limits",
+          "Push Delivery → Send via Pinpoint to valid devices",
+          "Tracking → Record notification for rate limiting"
+        ],
+        "samplePayload": {
+          "title": "New Bakery Opened!",
+          "body": "Fresh bread available nearby",
+          "data": { "listingId": "listing-123" }
+        }
+      }
+    },
+    {
+      "taskId": "T5-WEB",
+      "userPrompt": {
+        "title": "React frontend with MapLibre GL",
+        "description": "One critical change, the initial set up was based on Next.js, but I want this to be a React app. Please update accordingly. Implement packages/web-frontend: React app with two pages: / (map + list), /create (listing form); Use MapLibre GL JS to show markers from GET /v1/listings?bbox; Implement client-side clustering; call POST /v1/listings to create; Use shared types from packages/shared; Tests: Unit tests for core components (React Testing Library), E2E Playwright test: open /create, submit listing, assert map shows marker (mock API or run mock server). TDD: Create failing tests first (component test and e2e stub), then implement components to pass them.",
+        "deliverables": ["React app code + tests", "Storybook for map component (optional)", "updated MANIFEST.json"],
+        "acceptanceCriteria": "Unit tests pass, Playwright smoke test demonstrates create+display flow (can be run against mock server)"
+      },
+      "myResponse": {
+        "summary": "Task T5-WEB Complete",
+        "deliverables": [
+          "✅ React app conversion from Next.js to Vite-based React app",
+          "✅ Interactive map with MapLibre GL JS and listing markers",
+          "✅ Listing creation form with validation and API integration",
+          "✅ Unit tests with React Testing Library (TDD approach)",
+          "✅ E2E tests with Playwright for full user flow",
+          "✅ Updated MANIFEST with complete React architecture"
+        ],
+        "architectureChange": "From: Next.js App Router, To: React 18 + Vite + React Router, Reason: Better development experience and simpler deployment",
+        "keyFeatures": [
+          "Interactive Map - MapLibre GL with markers and bounds-based loading",
+          "Two Pages - / (map + listings) and /create (listing form)",
+          "API Integration - Connects to backend-listings mock server",
+          "Client-side Validation - Form validation with error messages",
+          "Responsive Design - Mobile-friendly CSS styling"
+        ],
+        "testingTDD": [
+          "Unit Tests: pnpm test (Vitest + React Testing Library)",
+          "E2E Tests: pnpm test:e2e (Playwright)",
+          "Mocked Dependencies: MapLibre GL mocked for unit tests",
+          "Full Flow Testing: Create listing → navigate → show on map"
+        ]
+      }
+    },
+    {
+      "taskId": "T6-CICD",
+      "userPrompt": {
+        "title": "CDK infrastructure and CI/CD pipeline",
+        "description": "Implement in packages/infra and .github/workflows: CDK constructs to deploy ListingsTable, DeviceTable, Lambda functions (with environment variable placeholders); CDK to create Pinpoint Application (placeholder; credentials not included); GitHub Actions: run tests, build artifacts, and on `release` or `main` push, run `cdk deploy --require-approval never` (mocked); Add infra unit tests (cdk assertions) and policy checks. TDD: Add tests that validate synthesized CloudFormation has required resources (use CDK assertions). Fail first, implement artifacts to pass.",
+        "deliverables": ["CDK code, GH Actions CI YAML, updated MANIFEST.json"],
+        "acceptanceCriteria": "`cdk synth` succeeds and tests that assert resource presence are green"
+      },
+      "myResponse": {
+        "summary": "Task T6-CICD Complete",
+        "deliverables": [
+          "✅ CDK Infrastructure with complete AWS resource definitions",
+          "✅ TDD CDK Tests using CDK assertions (tests written first)",
+          "✅ CI/CD Pipeline with testing, building, and deployment",
+          "✅ Security & Policy Checks integrated into workflow",
+          "✅ Updated MANIFEST with complete infrastructure documentation"
+        ],
+        "infrastructureComponents": [
+          "DynamoDB Tables - ListingsTable & DeviceTable with H3 indexes",
+          "Lambda Functions - All backend handlers with proper permissions",
+          "API Gateway - REST API with CORS and endpoint routing",
+          "Pinpoint Application - Push notification service setup",
+          "IAM Policies - Least privilege access for all resources"
+        ],
+        "cicdPipeline": "jobs: test (Lint, test, build, CDK synth), deploy (AWS deployment - mocked for security), security (Policy validation, security audit)",
+        "validation": [
+          "✅ cdk synth succeeds",
+          "✅ CDK assertion tests pass",
+          "✅ CloudFormation templates generated",
+          "✅ All required resources present",
+          "✅ IAM policies validated"
+        ]
+      }
+    },
+    {
+      "taskId": "T7-HARDEN",
+      "userPrompt": {
+        "title": "Production hardening with monitoring and compliance",
+        "description": "Deliver: CloudWatch dashboard JSON (or CDK constructs) for invocations, errors, concurrency, cost alarm; AWS budget alert config (threshold); Lambda to cleanup old device tokens (TTL job); GDPR/NZ privacy retention policy template (30/90 days); Suggested rollout plan with metrics to watch (activation, retention, cost per MAU). TDD: Unit tests for cleanup lambda and privacy scripts.",
+        "deliverables": ["dashboard constructs, budget config, cleanup lambda + tests, MANIFEST.json"],
+        "acceptanceCriteria": "Tests pass; dashboard files present; rollout plan in README"
+      },
+      "myResponse": {
+        "summary": "Task T7-HARDEN Complete",
+        "deliverables": [
+          "✅ CloudWatch Monitoring - Dashboard with Lambda, DynamoDB, and cost metrics",
+          "✅ AWS Budget Alerts - $100/month limit with 80%/100% thresholds",
+          "✅ Data Cleanup Lambda - Automated retention policy enforcement",
+          "✅ Privacy Compliance - GDPR and NZ Privacy Act templates",
+          "✅ Rollout Plan - Phased deployment with success metrics",
+          "✅ TDD Tests - Unit tests for cleanup functions"
+        ],
+        "hardeningFeatures": [
+          "Monitoring & Alerting: CloudWatch dashboard with real-time metrics",
+          "Cost Controls: Budget alerts and on-demand billing",
+          "Data Lifecycle: Automated cleanup with 90-day device, 30-day listing retention",
+          "Privacy & Compliance: GDPR rights and NZ Privacy Act adherence"
+        ],
+        "rolloutStrategy": "Phase 1 (Week 1): Infrastructure deployment, Phase 2 (Week 2-3): Limited beta (60 users, SF Bay Area), Phase 3 (Week 4-6): Public launch with scaling, Phase 4 (Week 7+): Growth and optimization",
+        "keyMetrics": [
+          "Activation: 80% user registration completion",
+          "Engagement: 60% first listing within 24h",
+          "Retention: 20% monthly retention rate",
+          "Cost: $2.00 cost per MAU initially, optimize to $1.50"
+        ]
+      }
+    }
+  ],
+  "finalArchitecture": {
+    "backend": {
+      "packages": 6,
+      "functions": ["CreateListing", "GetListings", "RegisterDevice", "ProcessNotifications", "DataCleanup"],
+      "databases": ["ListingsTable (H3 indexed)", "DeviceTable (H3 + User indexed)"],
+      "apis": "OpenAPI v3 with validation"
+    },
+    "frontend": {
+      "framework": "React 18 + Vite",
+      "mapping": "MapLibre GL JS",
+      "pages": ["/ (map + listings)", "/create (listing form)"],
+      "testing": "Vitest + React Testing Library + Playwright"
+    },
+    "infrastructure": {
+      "deployment": "AWS CDK with TypeScript",
+      "monitoring": "CloudWatch dashboards + alarms",
+      "costControl": "Budget alerts + on-demand billing",
+      "compliance": "GDPR + NZ Privacy Act"
+    },
+    "deployment": {
+      "environments": ["dev ($50)", "test ($75)", "stage ($100)", "prod ($500)", "backup ($200)"],
+      "regions": ["us-east-1 (primary)", "us-west-2 (backup)"],
+      "cicd": "GitHub Actions with multi-environment support"
+    }
+  },
+  "compactPromptForLLM": {
+    "context": "Built a complete map-first home-business marketplace using TDD approach across 7 iterative tasks",
+    "techStack": "Node.js/TypeScript serverless (Lambda+DynamoDB), React frontend, AWS CDK infrastructure, H3 geospatial indexing",
+    "keyPatterns": [
+      "TDD: Tests written first, then implementation",
+      "Monorepo: pnpm workspaces with 6 packages",
+      "API-first: OpenAPI v3 contract-driven development",
+      "Geospatial: H3 indexing for proximity queries",
+      "Serverless: AWS Lambda + DynamoDB on-demand",
+      "Multi-env: dev/test/stage/prod with disaster recovery"
+    ],
+    "deliverables": "Complete production-ready system with monitoring, compliance (GDPR/NZ), cost controls, and phased rollout plan"
+  }
+}

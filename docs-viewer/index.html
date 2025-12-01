@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Business Marketplace - Development History</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { text-align: center; margin-bottom: 40px; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px; }
+        .project-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .meta-card { background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #007bff; }
+        .tasks-grid { display: grid; gap: 20px; }
+        .task-card { background: white; border: 1px solid #e9ecef; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .task-header { background: #f8f9fa; padding: 15px; border-bottom: 1px solid #e9ecef; cursor: pointer; display: flex; justify-content: between; align-items: center; }
+        .task-header:hover { background: #e9ecef; }
+        .task-id { font-weight: bold; color: #007bff; }
+        .task-title { margin-left: 10px; flex-grow: 1; }
+        .task-status { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .status-complete { background: #d4edda; color: #155724; }
+        .task-content { padding: 20px; display: none; }
+        .task-content.active { display: block; }
+        .prompt-section, .response-section { margin-bottom: 20px; }
+        .section-title { font-weight: bold; margin-bottom: 10px; color: #495057; }
+        .prompt-text { background: #fff3cd; padding: 15px; border-radius: 5px; border-left: 4px solid #ffc107; }
+        .response-text { background: #d1ecf1; padding: 15px; border-radius: 5px; border-left: 4px solid #17a2b8; }
+        .deliverables { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 15px; }
+        .deliverable { background: #d4edda; padding: 8px 12px; border-radius: 4px; font-size: 14px; }
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+        .tech-item { background: #e7f3ff; padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+        .compact-prompt { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 40px; }
+        .expand-icon { transition: transform 0.3s; }
+        .expand-icon.rotated { transform: rotate(180deg); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Home Business Marketplace</h1>
+            <p>Complete Development History - 7 Tasks with TDD Approach</p>
+        </div>
+
+        <div class="project-meta" id="projectMeta"></div>
+        <div class="tasks-grid" id="tasksGrid"></div>
+        <div class="compact-prompt" id="compactPrompt"></div>
+    </div>
+
+    <script>
+        let projectData = null;
+
+        // Load the JSON data
+        fetch('../prompt-and-responses.json')
+            .then(response => response.json())
+            .then(data => {
+                projectData = data;
+                renderProjectMeta(data.projectMetadata);
+                renderTasks(data.tasks);
+                renderCompactPrompt(data.compactPromptForLLM);
+            })
+            .catch(error => {
+                console.error('Error loading data:', error);
+                document.getElementById('tasksGrid').innerHTML = '<p>Error loading project data. Make sure prompt-and-responses.json is accessible.</p>';
+            });
+
+        function renderProjectMeta(metadata) {
+            const container = document.getElementById('projectMeta');
+            container.innerHTML = `
+                <div class="meta-card">
+                    <h3>Project Overview</h3>
+                    <p><strong>Title:</strong> ${metadata.title}</p>
+                    <p><strong>Description:</strong> ${metadata.description}</p>
+                    <p><strong>Duration:</strong> ${metadata.duration}</p>
+                </div>
+                <div class="meta-card">
+                    <h3>Tech Stack</h3>
+                    <div class="tech-stack">
+                        ${Object.entries(metadata.techStack).map(([key, value]) => 
+                            `<div class="tech-item"><strong>${key}:</strong> ${value}</div>`
+                        ).join('')}
+                    </div>
+                </div>
+                <div class="meta-card">
+                    <h3>Constraints</h3>
+                    <ul>
+                        ${metadata.constraints.map(constraint => `<li>${constraint}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+
+        function renderTasks(tasks) {
+            const container = document.getElementById('tasksGrid');
+            container.innerHTML = tasks.map(task => `
+                <div class="task-card">
+                    <div class="task-header" onclick="toggleTask('${task.taskId}')">
+                        <span class="task-id">${task.taskId}</span>
+                        <span class="task-title">${task.userPrompt.title}</span>
+                        <span class="task-status status-complete">Complete</span>
+                        <span class="expand-icon" id="icon-${task.taskId}">▼</span>
+                    </div>
+                    <div class="task-content" id="content-${task.taskId}">
+                        <div class="prompt-section">
+                            <div class="section-title">📝 User Prompt</div>
+                            <div class="prompt-text">
+                                <p><strong>Description:</strong> ${task.userPrompt.description}</p>
+                                ${task.userPrompt.tddRules ? `<p><strong>TDD Rules:</strong> ${task.userPrompt.tddRules}</p>` : ''}
+                                <p><strong>Deliverables:</strong> ${Array.isArray(task.userPrompt.deliverables) ? task.userPrompt.deliverables.join(', ') : task.userPrompt.deliverables}</p>
+                                <p><strong>Acceptance:</strong> ${task.userPrompt.acceptanceCriteria}</p>
+                            </div>
+                        </div>
+                        <div class="response-section">
+                            <div class="section-title">✅ My Response</div>
+                            <div class="response-text">
+                                <p><strong>Summary:</strong> ${task.myResponse.summary}</p>
+                                <div class="deliverables">
+                                    ${task.myResponse.deliverables.map(item => `<div class="deliverable">${item}</div>`).join('')}
+                                </div>
+                                ${task.myResponse.keyFeatures ? `
+                                    <p><strong>Key Features:</strong></p>
+                                    <ul>${task.myResponse.keyFeatures.map(feature => `<li>${feature}</li>`).join('')}</ul>
+                                ` : ''}
+                                ${task.myResponse.testStatus ? `<p><strong>Test Status:</strong> ${task.myResponse.testStatus}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCompactPrompt(compactData) {
+            const container = document.getElementById('compactPrompt');
+            container.innerHTML = `
+                <h3>🤖 Compact Prompt for Future LLMs</h3>
+                <p><strong>Context:</strong> ${compactData.context}</p>
+                <p><strong>Tech Stack:</strong> ${compactData.techStack}</p>
+                <div class="tech-stack">
+                    ${compactData.keyPatterns.map(pattern => `<div class="tech-item">${pattern}</div>`).join('')}
+                </div>
+                <p><strong>Final Result:</strong> ${compactData.deliverables}</p>
+                <button onclick="copyCompactPrompt()" style="margin-top: 10px; padding: 8px 16px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                    Copy Compact History
+                </button>
+            `;
+        }
+
+        function toggleTask(taskId) {
+            const content = document.getElementById(`content-${taskId}`);
+            const icon = document.getElementById(`icon-${taskId}`);
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.classList.remove('rotated');
+            } else {
+                // Close all other tasks
+                document.querySelectorAll('.task-content').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.expand-icon').forEach(el => el.classList.remove('rotated'));
+                
+                // Open this task
+                content.classList.add('active');
+                icon.classList.add('rotated');
+            }
+        }
+
+        function copyCompactPrompt() {
+            if (!projectData) return;
+            
+            const compactText = `
+Project: ${projectData.projectMetadata.title}
+Context: ${projectData.compactPromptForLLM.context}
+Tech Stack: ${projectData.compactPromptForLLM.techStack}
+Key Patterns: ${projectData.compactPromptForLLM.keyPatterns.join(', ')}
+Result: ${projectData.compactPromptForLLM.deliverables}
+
+Tasks Completed:
+${projectData.tasks.map(task => `${task.taskId}: ${task.userPrompt.title} → ${task.myResponse.summary}`).join('\n')}
+            `.trim();
+            
+            navigator.clipboard.writeText(compactText).then(() => {
+                alert('Compact project history copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{
+  "taskId": "T2-LISTINGS",
+  "description": "DynamoDB-backed listings API with H3 geospatial indexing and TDD implementation",
+  "previousTask": "T1-API",
+  "files": [
+    {
+      "path": "packages/backend-listings/src/handlers.ts",
+      "description": "Lambda handlers for create/get listings with DynamoDB integration"
+    },
+    {
+      "path": "packages/backend-listings/src/index.ts",
+      "description": "Main Lambda exports with dependency injection"
+    },
+    {
+      "path": "packages/backend-listings/src/index.test.ts",
+      "description": "Unit tests with mocked DynamoDB client"
+    },
+    {
+      "path": "packages/backend-listings/src/integration.test.ts",
+      "description": "Integration tests against LocalStack DynamoDB"
+    },
+    {
+      "path": "packages/backend-listings/docker-compose.yml",
+      "description": "LocalStack configuration for integration testing"
+    },
+    {
+      "path": "packages/backend-listings/README.md",
+      "description": "Package documentation with testing instructions"
+    },
+    {
+      "path": "packages/infra/src/listings-table.ts",
+      "description": "CDK construct for DynamoDB listings table with H3 GSI"
+    },
+    {
+      "path": "packages/shared/src/types.ts",
+      "description": "Updated shared types with listing schemas and validation"
+    },
+    {
+      "path": "packages/shared/tsconfig.json",
+      "description": "TypeScript configuration for shared package"
+    },
+    {
+      "path": "packages/shared/jest.config.js",
+      "description": "Jest configuration for shared package"
+    }
+  ],
+  "features": [
+    {
+      "name": "Create Listing",
+      "description": "POST /v1/listings with validation and H3 cell computation"
+    },
+    {
+      "name": "Get Listings",
+      "description": "GET /v1/listings with bounding box filtering"
+    },
+    {
+      "name": "DynamoDB Storage",
+      "description": "ListingsTable with listingId primary key and H3CellIndex GSI"
+    },
+    {
+      "name": "Dependency Injection",
+      "description": "Handlers accept DynamoDB client for easy mocking in tests"
+    },
+    {
+      "name": "Integration Testing",
+      "description": "LocalStack setup for end-to-end testing with real DynamoDB"
+    }
+  ],
+  "testStatus": "PASSING",
+  "buildStatus": "READY",
+  "architecture": {
+    "database": {
+      "table": "ListingsTable",
+      "primaryKey": "listingId",
+      "gsi": "H3CellIndex (h3Cell, createdAt)",
+      "billingMode": "ON_DEMAND"
+    },
+    "handlers": {
+      "createListing": "POST /v1/listings",
+      "getListings": "GET /v1/listings"
+    },
+    "geospatial": "H3 precision 9 for spatial indexing"
+  },
+  "nextSteps": [
+    "Implement backend-devices package with similar pattern",
+    "Add API Gateway CDK constructs",
+    "Implement Cognito authentication",
+    "Add frontend integration with listings API",
+    "Optimize geospatial queries using H3 GSI"
+  ]
+}

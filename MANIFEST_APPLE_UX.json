@@ -1,0 +1,321 @@
+{
+  "project": "LocalSphere - Hyper-Local Discovery Platform",
+  "phase": "T8-APPLE-UX",
+  "description": "Apple-style immersive landing page with category-based discovery system",
+  "timestamp": "2025-01-XX",
+  
+  "architecture": {
+    "frontend": "React + Vite (Static Site)",
+    "deployment": "S3 + CloudFront",
+    "cost": "$1-5/month",
+    "admin": "Separate React app with Cognito auth"
+  },
+
+  "categories": [
+    {
+      "id": "happy-hour",
+      "name": "Happy Hour Deals",
+      "icon": "🍹",
+      "color": "#FF6B35",
+      "description": "Local merchants post deals and push notifications"
+    },
+    {
+      "id": "home-business",
+      "name": "Home Business",
+      "icon": "🏠",
+      "color": "#0066CC",
+      "description": "Home business owners post their services"
+    },
+    {
+      "id": "kids-preneur",
+      "name": "Kids-preneur",
+      "icon": "👶",
+      "color": "#9B59B6",
+      "description": "Platform for kids who want to sell what they make"
+    },
+    {
+      "id": "garage-sales",
+      "name": "Garage Sales",
+      "icon": "🏷️",
+      "color": "#27AE60",
+      "description": "Discover garage sales in your neighborhood"
+    }
+  ],
+
+  "pages": {
+    "/": {
+      "name": "Landing Page",
+      "type": "Immersive scroll experience",
+      "sections": [
+        "Hero with animated map",
+        "Category cards (4 use cases)",
+        "How it works (3 steps)",
+        "Social proof",
+        "CTA"
+      ]
+    },
+    "/explore": {
+      "name": "Explore All",
+      "type": "Map view with all categories"
+    },
+    "/happy-hour": {
+      "name": "Happy Hour",
+      "type": "Filtered map view"
+    },
+    "/home-business": {
+      "name": "Home Business",
+      "type": "Filtered map view"
+    },
+    "/kids-preneur": {
+      "name": "Kids-preneur",
+      "type": "Filtered map view"
+    },
+    "/garage-sales": {
+      "name": "Garage Sales",
+      "type": "Filtered map view"
+    }
+  },
+
+  "dependencies": {
+    "new": [
+      "framer-motion@^11.0.0",
+      "react-intersection-observer@^9.0.0",
+      "lucide-react@^0.300.0"
+    ],
+    "existing": [
+      "react@^18.0.0",
+      "react-router-dom@^6.0.0",
+      "maplibre-gl@^4.0.0"
+    ]
+  },
+
+  "design_system": {
+    "typography": {
+      "heading": "Inter, system-ui, sans-serif",
+      "body": "Inter, system-ui, sans-serif",
+      "sizes": {
+        "hero": "clamp(2.5rem, 8vw, 5rem)",
+        "h1": "clamp(2rem, 5vw, 3.5rem)",
+        "h2": "clamp(1.5rem, 4vw, 2.5rem)",
+        "body": "1rem"
+      }
+    },
+    "colors": {
+      "background": "#000000",
+      "surface": "#1a1a1a",
+      "text": "#ffffff",
+      "textSecondary": "#a0a0a0",
+      "categories": {
+        "happyHour": "#FF6B35",
+        "homeBusiness": "#0066CC",
+        "kidsPreneur": "#9B59B6",
+        "garageSales": "#27AE60"
+      }
+    },
+    "spacing": {
+      "section": "clamp(4rem, 10vh, 8rem)",
+      "container": "clamp(1rem, 5vw, 2rem)"
+    },
+    "effects": {
+      "glassmorphism": "backdrop-filter: blur(20px); background: rgba(255,255,255,0.1)",
+      "shadow": "0 8px 32px rgba(0,0,0,0.3)",
+      "borderRadius": "16px"
+    }
+  },
+
+  "animations": {
+    "scroll_triggers": [
+      "Fade in on scroll",
+      "Slide up on scroll",
+      "Scale on scroll",
+      "Parallax background"
+    ],
+    "interactions": [
+      "Card hover expand",
+      "Button press spring",
+      "Map marker pulse",
+      "Category icon bounce"
+    ],
+    "transitions": {
+      "duration": "0.6s",
+      "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  },
+
+  "components": {
+    "new": [
+      "Hero.tsx - Full-screen animated hero",
+      "CategoryCard.tsx - Apple-style category cards",
+      "ScrollSection.tsx - Parallax scroll sections",
+      "HowItWorks.tsx - 3-step visual guide",
+      "CategoryPage.tsx - Template for filtered views"
+    ],
+    "enhanced": [
+      "Map.tsx - Add category filtering",
+      "App.tsx - Add new routes"
+    ]
+  },
+
+  "backend_changes": {
+    "schema": {
+      "add_field": "category: 'happy-hour' | 'home-business' | 'kids-preneur' | 'garage-sales'"
+    },
+    "api": {
+      "update": "GET /listings?bbox=...&category=happy-hour"
+    },
+    "files": [
+      "packages/shared/src/types.ts",
+      "packages/backend-listings/src/handlers.ts"
+    ]
+  },
+
+  "file_structure": {
+    "packages/web-frontend/src/": {
+      "pages/": [
+        "LandingPage.tsx",
+        "ExplorePage.tsx",
+        "HappyHourPage.tsx",
+        "HomeBusinessPage.tsx",
+        "KidsPreneurPage.tsx",
+        "GarageSalesPage.tsx"
+      ],
+      "components/": [
+        "Hero.tsx",
+        "CategoryCard.tsx",
+        "ScrollSection.tsx",
+        "HowItWorks.tsx",
+        "CategoryPage.tsx",
+        "Map.tsx (enhanced)"
+      ],
+      "styles/": [
+        "landing.css",
+        "animations.css"
+      ],
+      "utils/": [
+        "categoryConfig.ts"
+      ]
+    }
+  },
+
+  "implementation_steps": [
+    {
+      "step": 1,
+      "task": "Install dependencies",
+      "commands": [
+        "cd packages/web-frontend",
+        "pnpm add framer-motion react-intersection-observer lucide-react"
+      ]
+    },
+    {
+      "step": 2,
+      "task": "Add category type to shared",
+      "files": ["packages/shared/src/types.ts"]
+    },
+    {
+      "step": 3,
+      "task": "Create category configuration",
+      "files": ["packages/web-frontend/src/utils/categoryConfig.ts"]
+    },
+    {
+      "step": 4,
+      "task": "Build Hero component",
+      "files": ["packages/web-frontend/src/components/Hero.tsx"]
+    },
+    {
+      "step": 5,
+      "task": "Build CategoryCard component",
+      "files": ["packages/web-frontend/src/components/CategoryCard.tsx"]
+    },
+    {
+      "step": 6,
+      "task": "Build ScrollSection component",
+      "files": ["packages/web-frontend/src/components/ScrollSection.tsx"]
+    },
+    {
+      "step": 7,
+      "task": "Build HowItWorks component",
+      "files": ["packages/web-frontend/src/components/HowItWorks.tsx"]
+    },
+    {
+      "step": 8,
+      "task": "Build LandingPage",
+      "files": ["packages/web-frontend/src/pages/LandingPage.tsx"]
+    },
+    {
+      "step": 9,
+      "task": "Build CategoryPage template",
+      "files": ["packages/web-frontend/src/components/CategoryPage.tsx"]
+    },
+    {
+      "step": 10,
+      "task": "Create category-specific pages",
+      "files": [
+        "packages/web-frontend/src/pages/HappyHourPage.tsx",
+        "packages/web-frontend/src/pages/HomeBusinessPage.tsx",
+        "packages/web-frontend/src/pages/KidsPreneurPage.tsx",
+        "packages/web-frontend/src/pages/GarageSalesPage.tsx"
+      ]
+    },
+    {
+      "step": 11,
+      "task": "Update routing",
+      "files": ["packages/web-frontend/src/app/page.tsx"]
+    },
+    {
+      "step": 12,
+      "task": "Add global styles",
+      "files": ["packages/web-frontend/src/App.css"]
+    },
+    {
+      "step": 13,
+      "task": "Update backend for categories",
+      "files": [
+        "packages/shared/src/types.ts",
+        "packages/backend-listings/src/handlers.ts"
+      ]
+    },
+    {
+      "step": 14,
+      "task": "Build and test",
+      "commands": [
+        "pnpm build",
+        "pnpm dev"
+      ]
+    }
+  ],
+
+  "testing_checklist": [
+    "Hero animation smooth on scroll",
+    "Category cards hover effects work",
+    "Navigation between pages smooth",
+    "Map filters by category correctly",
+    "Mobile responsive (320px - 1920px)",
+    "Performance: Lighthouse score > 90",
+    "Accessibility: WCAG AA compliant"
+  ],
+
+  "deployment": {
+    "build": "cd packages/web-frontend && npm run build",
+    "deploy": "aws s3 sync dist/ s3://localsphere-public/ --delete",
+    "invalidate": "aws cloudfront create-invalidation --distribution-id E123456 --paths '/*'",
+    "url": "https://localsphere.com"
+  },
+
+  "future_enhancements": [
+    "Admin panel for businesses",
+    "Push notifications",
+    "User accounts and favorites",
+    "Social sharing",
+    "Analytics dashboard",
+    "Mobile app (React Native)"
+  ],
+
+  "notes": [
+    "Keep animations at 60fps",
+    "Use Intersection Observer for scroll triggers",
+    "Lazy load images",
+    "Optimize bundle size (code splitting)",
+    "Test on Safari, Chrome, Firefox",
+    "Ensure iOS Safari compatibility"
+  ]
+}

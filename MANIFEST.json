@@ -1,0 +1,107 @@
+{
+  "taskId": "T0-BOOT",
+  "description": "Multi-repo-friendly monorepo layout for map-first local home-business marketplace",
+  "files": [
+    {
+      "path": "package.json",
+      "description": "Root package.json with pnpm workspaces configuration"
+    },
+    {
+      "path": "packages/infra/package.json",
+      "description": "CDK infrastructure package with AWS CDK dependencies"
+    },
+    {
+      "path": "packages/infra/src/index.ts",
+      "description": "CDK App entry point skeleton"
+    },
+    {
+      "path": "packages/infra/src/index.test.ts",
+      "description": "Failing test for infra package (TDD)"
+    },
+    {
+      "path": "packages/backend-listings/package.json",
+      "description": "Lambda package for business listings API"
+    },
+    {
+      "path": "packages/backend-listings/src/index.ts",
+      "description": "Lambda handler skeleton for listings"
+    },
+    {
+      "path": "packages/backend-listings/src/index.test.ts",
+      "description": "Failing test for listings backend (TDD)"
+    },
+    {
+      "path": "packages/backend-devices/package.json",
+      "description": "Lambda package for device/location management with H3"
+    },
+    {
+      "path": "packages/backend-devices/src/index.ts",
+      "description": "Lambda handler skeleton for devices"
+    },
+    {
+      "path": "packages/backend-devices/src/index.test.ts",
+      "description": "Failing test for devices backend (TDD)"
+    },
+    {
+      "path": "packages/backend-notifications/package.json",
+      "description": "Lambda package for Pinpoint notifications"
+    },
+    {
+      "path": "packages/backend-notifications/src/index.ts",
+      "description": "Lambda handler skeleton for notifications"
+    },
+    {
+      "path": "packages/backend-notifications/src/index.test.ts",
+      "description": "Failing test for notifications backend (TDD)"
+    },
+    {
+      "path": "packages/web-frontend/package.json",
+      "description": "Next.js frontend package with MapLibre GL JS"
+    },
+    {
+      "path": "packages/web-frontend/src/app/page.tsx",
+      "description": "Next.js App Router home page skeleton"
+    },
+    {
+      "path": "packages/web-frontend/src/app/page.test.tsx",
+      "description": "Failing test for frontend (TDD)"
+    },
+    {
+      "path": "packages/shared/package.json",
+      "description": "Shared types, H3 utilities, and Zod schemas"
+    },
+    {
+      "path": "packages/shared/src/index.ts",
+      "description": "Shared package entry point"
+    },
+    {
+      "path": "packages/shared/src/types.ts",
+      "description": "Shared TypeScript types and Zod schemas"
+    },
+    {
+      "path": "packages/shared/src/h3-utils.ts",
+      "description": "H3 geospatial utility functions"
+    },
+    {
+      "path": "packages/shared/src/index.test.ts",
+      "description": "Failing test for shared utilities (TDD)"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "description": "GitHub Actions CI workflow for tests, lint, and build"
+    },
+    {
+      "path": "README.md",
+      "description": "Project overview, architecture, and development workflow"
+    }
+  ],
+  "nextSteps": [
+    "Add TypeScript configurations to each package",
+    "Add Jest configurations for testing",
+    "Implement OpenAPI v3 contracts",
+    "Add ESLint and Prettier configurations",
+    "Implement actual Lambda handlers and CDK stacks"
+  ],
+  "testStatus": "FAILING",
+  "buildStatus": "PENDING"
+}

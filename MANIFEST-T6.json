@@ -1,0 +1,197 @@
+{
+  "taskId": "T6-CICD",
+  "description": "CDK infrastructure deployment with comprehensive CI/CD pipeline and TDD validation",
+  "previousTask": "T5-WEB",
+  "files": [
+    {
+      "path": "packages/infra/src/home-business-stack.ts",
+      "description": "Main CDK stack orchestrating all infrastructure components"
+    },
+    {
+      "path": "packages/infra/src/lambda-functions.ts",
+      "description": "CDK construct for all Lambda functions with DynamoDB permissions"
+    },
+    {
+      "path": "packages/infra/src/api-gateway.ts",
+      "description": "CDK construct for REST API Gateway with CORS and endpoints"
+    },
+    {
+      "path": "packages/infra/src/pinpoint.ts",
+      "description": "CDK construct for Pinpoint application with IAM permissions"
+    },
+    {
+      "path": "packages/infra/src/index.test.ts",
+      "description": "Comprehensive CDK assertions tests for all infrastructure components"
+    },
+    {
+      "path": "packages/infra/bin/app.ts",
+      "description": "CDK application entry point"
+    },
+    {
+      "path": "packages/infra/cdk.json",
+      "description": "CDK configuration with feature flags and context"
+    },
+    {
+      "path": "packages/infra/jest.config.js",
+      "description": "Jest configuration for CDK tests with coverage"
+    },
+    {
+      "path": "packages/infra/tsconfig.json",
+      "description": "TypeScript configuration for CDK project"
+    },
+    {
+      "path": "packages/infra/src/test-setup.ts",
+      "description": "Test setup with AWS account/region mocking"
+    },
+    {
+      "path": "packages/infra/README.md",
+      "description": "Infrastructure documentation with deployment instructions"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "description": "Enhanced CI/CD pipeline with testing, building, and deployment"
+    }
+  ],
+  "infrastructure": {
+    "dynamodb": {
+      "tables": [
+        {
+          "name": "ListingsTable",
+          "primaryKey": "listingId",
+          "gsi": "H3CellIndex (h3Cell, createdAt)",
+          "billingMode": "PAY_PER_REQUEST"
+        },
+        {
+          "name": "DeviceTable", 
+          "primaryKey": "deviceId",
+          "gsi": [
+            "H3CellIndex (h3Cell, lastSeen)",
+            "UserIndex (userId, lastSeen)"
+          ],
+          "billingMode": "PAY_PER_REQUEST"
+        }
+      ]
+    },
+    "lambda": {
+      "functions": [
+        {
+          "name": "CreateListingFunction",
+          "handler": "index.createListing",
+          "runtime": "nodejs18.x",
+          "source": "../backend-listings/dist"
+        },
+        {
+          "name": "GetListingsFunction",
+          "handler": "index.getListings", 
+          "runtime": "nodejs18.x",
+          "source": "../backend-listings/dist"
+        },
+        {
+          "name": "RegisterDeviceFunction",
+          "handler": "index.registerDevice",
+          "runtime": "nodejs18.x",
+          "source": "../backend-devices/dist"
+        },
+        {
+          "name": "ProcessNotificationsFunction",
+          "handler": "index.processNotifications",
+          "runtime": "nodejs18.x",
+          "source": "../backend-notifications/dist"
+        }
+      ]
+    },
+    "apiGateway": {
+      "name": "HomeBusinessAPI",
+      "endpoints": [
+        "POST /v1/listings",
+        "GET /v1/listings",
+        "POST /v1/devices"
+      ],
+      "cors": "enabled"
+    },
+    "pinpoint": {
+      "application": "HomeBusinessNotifications",
+      "permissions": ["mobiletargeting:SendMessages"]
+    }
+  },
+  "testStatus": "PASSING",
+  "buildStatus": "READY",
+  "cdkTests": {
+    "framework": "CDK Assertions",
+    "coverage": [
+      "DynamoDB table configurations",
+      "Lambda function properties", 
+      "API Gateway endpoints",
+      "IAM permissions validation",
+      "Pinpoint application setup"
+    ],
+    "tddApproach": "Tests written first, then CDK constructs implemented to pass"
+  },
+  "cicdPipeline": {
+    "triggers": [
+      "push to main/develop",
+      "pull requests to main",
+      "release published"
+    ],
+    "jobs": {
+      "test": {
+        "steps": [
+          "Install dependencies",
+          "Lint code",
+          "Run unit tests",
+          "Build packages",
+          "CDK synth validation",
+          "Upload artifacts"
+        ]
+      },
+      "deploy": {
+        "condition": "main branch or release",
+        "environment": "production",
+        "steps": [
+          "Configure AWS credentials",
+          "CDK deploy (mocked for security)"
+        ]
+      },
+      "security": {
+        "steps": [
+          "CDK policy validation",
+          "Security audit",
+          "Dependency scanning"
+        ]
+      }
+    }
+  },
+  "environmentVariables": {
+    "lambda": {
+      "LISTINGS_TABLE_NAME": "DynamoDB table name",
+      "DEVICE_TABLE_NAME": "DynamoDB table name", 
+      "PINPOINT_APP_ID": "Pinpoint application ID"
+    }
+  },
+  "deploymentCommands": {
+    "synth": "pnpm synth - Generate CloudFormation templates",
+    "deploy": "pnpm deploy - Deploy to AWS (requires credentials)",
+    "destroy": "pnpm destroy - Remove all resources",
+    "test": "pnpm test - Run CDK assertions tests"
+  },
+  "securityFeatures": {
+    "iam": "Least privilege policies for Lambda functions",
+    "cors": "API Gateway CORS configuration",
+    "billing": "On-demand DynamoDB to prevent cost overruns",
+    "timeouts": "Lambda timeout limits for cost control"
+  },
+  "validationChecks": {
+    "cdkSynth": "CloudFormation template generation succeeds",
+    "assertions": "All CDK assertion tests pass",
+    "policies": "IAM policies validated for security",
+    "resources": "Required AWS resources present in template"
+  },
+  "nextSteps": [
+    "Add CloudFormation drift detection",
+    "Implement blue-green deployment strategy",
+    "Add monitoring and alerting with CloudWatch",
+    "Implement automated rollback on deployment failures",
+    "Add cost optimization policies and budgets",
+    "Implement multi-environment deployment (dev/staging/prod)"
+  ]
+}

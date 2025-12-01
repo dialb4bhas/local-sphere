@@ -1,0 +1,69 @@
+{
+  "taskId": "T1-API",
+  "description": "OpenAPI v3 specs and mock servers with TDD implementation",
+  "previousTask": "T0-BOOT",
+  "files": [
+    {
+      "path": "openapi.yaml",
+      "description": "OpenAPI v3 specification with listings and devices endpoints"
+    },
+    {
+      "path": "packages/backend-listings/src/mock-server.ts",
+      "description": "Express mock server for listings API with validation"
+    },
+    {
+      "path": "packages/backend-listings/src/mock-server.test.ts",
+      "description": "Supertest tests for listings API endpoints"
+    },
+    {
+      "path": "packages/backend-listings/jest.config.js",
+      "description": "Jest configuration for backend-listings package"
+    },
+    {
+      "path": "packages/backend-listings/tsconfig.json",
+      "description": "TypeScript configuration for backend-listings"
+    },
+    {
+      "path": "packages/backend-devices/src/mock-server.ts",
+      "description": "Express mock server for devices API with validation"
+    },
+    {
+      "path": "packages/backend-devices/src/mock-server.test.ts",
+      "description": "Supertest tests for devices API endpoints"
+    },
+    {
+      "path": "packages/backend-devices/jest.config.js",
+      "description": "Jest configuration for backend-devices package"
+    },
+    {
+      "path": "packages/backend-devices/tsconfig.json",
+      "description": "TypeScript configuration for backend-devices"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/v1/listings",
+      "description": "Create business listing with title, description, price, location, images"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/listings",
+      "description": "Get listings by bounding box with pagination"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/devices",
+      "description": "Register/update device with location and push token"
+    }
+  ],
+  "testStatus": "PASSING",
+  "buildStatus": "READY",
+  "nextSteps": [
+    "Add TypeScript configurations to remaining packages",
+    "Implement actual Lambda handlers using OpenAPI schemas",
+    "Add CDK stacks for API Gateway and DynamoDB",
+    "Add ESLint and Prettier configurations",
+    "Implement frontend components with API integration"
+  ]
+}

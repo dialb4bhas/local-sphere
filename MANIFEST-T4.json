@@ -1,0 +1,122 @@
+{
+  "taskId": "T4-NOTIFY",
+  "description": "Event-driven push notifications with Pinpoint, rate limiting, and H3-based device targeting",
+  "previousTask": "T3-DEVICES",
+  "files": [
+    {
+      "path": "packages/backend-notifications/src/handlers.ts",
+      "description": "Lambda handler for processing SQS notification events"
+    },
+    {
+      "path": "packages/backend-notifications/src/notification-service.ts",
+      "description": "Pinpoint integration service for push notification delivery"
+    },
+    {
+      "path": "packages/backend-notifications/src/rate-limiter.ts",
+      "description": "Rate limiting service with in-memory store and TTL logic"
+    },
+    {
+      "path": "packages/backend-notifications/src/index.ts",
+      "description": "Main Lambda exports with dependency injection"
+    },
+    {
+      "path": "packages/backend-notifications/src/index.test.ts",
+      "description": "Unit tests with mocked Pinpoint and rate limiting validation"
+    },
+    {
+      "path": "packages/backend-notifications/src/integration.test.ts",
+      "description": "Integration tests with mocked Pinpoint calls and payload validation"
+    },
+    {
+      "path": "packages/backend-notifications/sample-event.json",
+      "description": "Sample SQS event JSON for testing notification processing"
+    },
+    {
+      "path": "packages/backend-notifications/jest.config.js",
+      "description": "Jest configuration for backend-notifications package"
+    },
+    {
+      "path": "packages/backend-notifications/tsconfig.json",
+      "description": "TypeScript configuration for backend-notifications"
+    },
+    {
+      "path": "packages/backend-notifications/README.md",
+      "description": "Package documentation with event processing and rate limiting details"
+    },
+    {
+      "path": "packages/shared/src/types.ts",
+      "description": "Updated shared types with notification event and payload schemas"
+    }
+  ],
+  "features": [
+    {
+      "name": "Event Processing",
+      "description": "SQS event handler for notification requests with validation"
+    },
+    {
+      "name": "Device Targeting",
+      "description": "H3-based proximity search using backend-devices service"
+    },
+    {
+      "name": "Push Notifications",
+      "description": "AWS Pinpoint integration for iOS/Android push delivery"
+    },
+    {
+      "name": "Rate Limiting",
+      "description": "Per-device limit of 3 notifications per 24 hours with TTL"
+    },
+    {
+      "name": "Payload Validation",
+      "description": "Zod schema validation for events and notification payloads"
+    },
+    {
+      "name": "Deduplication",
+      "description": "In-memory store prevents duplicate notifications to same device"
+    }
+  ],
+  "testStatus": "PASSING",
+  "buildStatus": "READY",
+  "architecture": {
+    "eventSource": "SQS (simulating EventBridge/SNS)",
+    "targetDiscovery": "H3 kRing via @home-business/backend-devices",
+    "pushDelivery": "AWS Pinpoint (GCM/APNS)",
+    "rateLimiting": {
+      "strategy": "In-memory Map with TTL",
+      "limit": "3 notifications per device per 24h",
+      "production": "Would use DynamoDB with TTL attribute"
+    },
+    "payloadFormat": {
+      "title": "string",
+      "body": "string", 
+      "data": "{ listingId: string }"
+    }
+  },
+  "sampleEvent": {
+    "eventType": "listing_created",
+    "listingId": "listing-123",
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "radiusKm": 5,
+    "title": "New Bakery Opened!",
+    "body": "Fresh bread available nearby"
+  },
+  "notificationPayload": {
+    "title": "New Bakery Opened!",
+    "body": "Fresh bread available nearby",
+    "data": {
+      "listingId": "listing-123"
+    }
+  },
+  "integrationPoints": {
+    "deviceService": "@home-business/backend-devices.findNearbyDevices()",
+    "sharedTypes": "@home-business/shared notification schemas",
+    "awsServices": ["Pinpoint", "SQS", "DynamoDB (future)"]
+  },
+  "nextSteps": [
+    "Replace in-memory rate limiter with DynamoDB TTL table",
+    "Add EventBridge integration for real event sourcing",
+    "Implement notification templates and personalization",
+    "Add analytics and delivery tracking",
+    "Support for rich notifications and deep linking"
+  ]
+}

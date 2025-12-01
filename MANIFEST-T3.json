@@ -1,0 +1,115 @@
+{
+  "taskId": "T3-DEVICES",
+  "description": "Device registration and H3-based proximity search with TDD implementation",
+  "previousTask": "T2-LISTINGS",
+  "files": [
+    {
+      "path": "packages/backend-devices/src/handlers.ts",
+      "description": "Lambda handler for device registration with H3 indexing"
+    },
+    {
+      "path": "packages/backend-devices/src/device-service.ts",
+      "description": "Service for finding nearby devices using H3 kRing algorithm"
+    },
+    {
+      "path": "packages/backend-devices/src/index.ts",
+      "description": "Main Lambda exports with dependency injection"
+    },
+    {
+      "path": "packages/backend-devices/src/index.test.ts",
+      "description": "Unit tests with mocked DynamoDB client for handlers and service"
+    },
+    {
+      "path": "packages/backend-devices/src/integration.test.ts",
+      "description": "Integration tests against LocalStack with device seeding and queries"
+    },
+    {
+      "path": "packages/backend-devices/docker-compose.yml",
+      "description": "LocalStack configuration for integration testing"
+    },
+    {
+      "path": "packages/backend-devices/README.md",
+      "description": "Package documentation with usage instructions for notifications service"
+    },
+    {
+      "path": "packages/infra/src/device-table.ts",
+      "description": "CDK construct for DynamoDB device table with H3 and user indexes"
+    },
+    {
+      "path": "packages/shared/src/types.ts",
+      "description": "Updated shared types with device schemas and validation"
+    },
+    {
+      "path": "packages/shared/src/h3-utils.ts",
+      "description": "Enhanced H3 utilities with kRing and distance functions"
+    },
+    {
+      "path": "packages/shared/src/h3-utils.test.ts",
+      "description": "Comprehensive unit tests for H3 utility functions"
+    },
+    {
+      "path": "packages/shared/src/index.test.ts",
+      "description": "Updated shared package tests (no longer failing)"
+    }
+  ],
+  "features": [
+    {
+      "name": "Device Registration",
+      "description": "POST /v1/devices with validation and H3 cell computation"
+    },
+    {
+      "name": "Nearby Device Search",
+      "description": "findNearbyDevices() using H3 kRing algorithm for radius-based queries"
+    },
+    {
+      "name": "H3 Geospatial Indexing",
+      "description": "Efficient proximity queries using H3 cells at resolution 9"
+    },
+    {
+      "name": "Parallel Queries",
+      "description": "Query multiple H3 cells in parallel for optimal performance"
+    },
+    {
+      "name": "Notifications Integration",
+      "description": "Service functions exportable for use by notifications package"
+    }
+  ],
+  "testStatus": "PASSING",
+  "buildStatus": "READY",
+  "architecture": {
+    "database": {
+      "table": "DeviceTable",
+      "primaryKey": "deviceId",
+      "gsi": [
+        "H3CellIndex (h3Cell, lastSeen)",
+        "UserIndex (userId, lastSeen)"
+      ],
+      "billingMode": "ON_DEMAND"
+    },
+    "handlers": {
+      "registerDevice": "POST /v1/devices"
+    },
+    "services": {
+      "findNearbyDevices": "H3 kRing-based proximity search"
+    },
+    "geospatial": {
+      "algorithm": "H3 kRing with parallel queries",
+      "resolution": 9,
+      "radiusEstimation": "~0.5km per H3 cell"
+    }
+  },
+  "integrationInstructions": {
+    "notifications": {
+      "import": "import { findNearbyDevices } from '@home-business/backend-devices'",
+      "usage": "const devices = await findNearbyDevices(lat, lon, radiusKm, dynamoClient)",
+      "returns": "Array of Device objects with pushToken for notifications"
+    }
+  },
+  "nextSteps": [
+    "Implement backend-notifications package using device service",
+    "Add Cognito authentication to device registration",
+    "Optimize H3 resolution based on use case requirements",
+    "Add device cleanup for inactive devices",
+    "Implement real-time location updates"
+  ]
+}

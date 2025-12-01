@@ -1,0 +1,282 @@
+{
+  "project": "LocalSphere - Hyper-Local Discovery Platform (Expanded)",
+  "phase": "T9-EXPANDED-UX",
+  "description": "Expanded categories, merchant signup, and pitch page for initial interest gathering",
+  "timestamp": "2025-01-XX",
+
+  "expanded_categories": [
+    {
+      "id": "happy-hour",
+      "name": "Happy Hour",
+      "icon": "🍹",
+      "color": "#FF6B35",
+      "description": "Local deals and specials",
+      "tagline": "Unwind nearby. Save more.",
+      "merchantType": "Bars, Restaurants, Cafes"
+    },
+    {
+      "id": "home-business",
+      "name": "Home Business",
+      "icon": "🏠",
+      "color": "#0066CC",
+      "description": "Support local entrepreneurs",
+      "tagline": "Your neighbor. Your service.",
+      "merchantType": "Home-based service providers"
+    },
+    {
+      "id": "kids-preneur",
+      "name": "Kids-preneur",
+      "icon": "👶",
+      "color": "#9B59B6",
+      "description": "Empower young entrepreneurs",
+      "tagline": "Made by kids. Loved by all.",
+      "merchantType": "Parents of young entrepreneurs"
+    },
+    {
+      "id": "garage-sales",
+      "name": "Garage Sales",
+      "icon": "🏷️",
+      "color": "#27AE60",
+      "description": "Find neighborhood treasures",
+      "tagline": "One person clutter. Your treasure.",
+      "merchantType": "Homeowners"
+    },
+    {
+      "id": "food-trucks",
+      "name": "Food Trucks",
+      "icon": "🚚",
+      "color": "#E74C3C",
+      "description": "Track mobile food vendors",
+      "tagline": "Follow the flavor.",
+      "merchantType": "Food truck operators"
+    },
+    {
+      "id": "farmers-market",
+      "name": "Farmers Market",
+      "icon": "🥕",
+      "color": "#F39C12",
+      "description": "Fresh local produce",
+      "tagline": "Farm to table. Neighbor to neighbor.",
+      "merchantType": "Local farmers, artisans"
+    },
+    {
+      "id": "pet-services",
+      "name": "Pet Services",
+      "icon": "🐾",
+      "color": "#3498DB",
+      "description": "Local pet care and walking",
+      "tagline": "Your pet. Our neighborhood.",
+      "merchantType": "Pet sitters, dog walkers, groomers"
+    },
+    {
+      "id": "tutoring",
+      "name": "Tutoring",
+      "icon": "📚",
+      "color": "#16A085",
+      "description": "Local tutors and lessons",
+      "tagline": "Learn from your neighbors.",
+      "merchantType": "Tutors, music teachers, coaches"
+    },
+    {
+      "id": "fitness",
+      "name": "Fitness Classes",
+      "icon": "💪",
+      "color": "#E67E22",
+      "description": "Outdoor and home fitness",
+      "tagline": "Get fit. Stay local.",
+      "merchantType": "Personal trainers, yoga instructors"
+    },
+    {
+      "id": "handyman",
+      "name": "Handyman",
+      "icon": "🔧",
+      "color": "#95A5A6",
+      "description": "Local repairs and services",
+      "tagline": "Fix it. Fast. Nearby.",
+      "merchantType": "Handymen, plumbers, electricians"
+    },
+    {
+      "id": "events",
+      "name": "Local Events",
+      "icon": "🎉",
+      "color": "#9B59B6",
+      "description": "Community gatherings",
+      "tagline": "Your block. Your party.",
+      "merchantType": "Event organizers, community groups"
+    },
+    {
+      "id": "lost-found",
+      "name": "Lost & Found",
+      "icon": "🔍",
+      "color": "#34495E",
+      "description": "Community lost and found",
+      "tagline": "Lost here. Found here.",
+      "merchantType": "Community members"
+    }
+  ],
+
+  "new_pages": {
+    "/pitch": {
+      "name": "Pitch Page",
+      "type": "Immersive scroll storytelling",
+      "sections": [
+        "Problem statement",
+        "Solution visualization",
+        "Market opportunity",
+        "Category showcase (12 use cases)",
+        "How it works for merchants",
+        "Revenue model",
+        "Early access signup"
+      ]
+    },
+    "/join": {
+      "name": "Merchant Signup",
+      "type": "Multi-step form",
+      "sections": [
+        "Category selection",
+        "Business info",
+        "Location",
+        "Contact details",
+        "Interest confirmation"
+      ]
+    },
+    "/for-merchants": {
+      "name": "Merchant Benefits",
+      "type": "Feature showcase",
+      "sections": [
+        "Reach local customers",
+        "Real-time notifications",
+        "Simple dashboard",
+        "Pricing tiers",
+        "Success stories"
+      ]
+    }
+  },
+
+  "pitch_page_copy": {
+    "hero": {
+      "headline": "Your neighborhood is a goldmine",
+      "subheadline": "Most people never discover what's happening within walking distance. We're changing that.",
+      "cta": "See how it works"
+    },
+    "problem": {
+      "headline": "The local discovery problem",
+      "points": [
+        "85% of people don't know what businesses exist within 1km",
+        "Local merchants struggle to reach nearby customers",
+        "Community connections are weakening",
+        "People drive miles for services available next door"
+      ]
+    },
+    "solution": {
+      "headline": "One map. Infinite possibilities.",
+      "description": "LocalSphere connects people with everything happening in their immediate neighborhood—from happy hour deals to garage sales, pet services to food trucks.",
+      "stats": [
+        { "number": "5km", "label": "Maximum radius" },
+        { "number": "12+", "label": "Use cases" },
+        { "number": "<1min", "label": "To discover" }
+      ]
+    },
+    "market": {
+      "headline": "A massive untapped market",
+      "points": [
+        "$2.3T local services market in US alone",
+        "67% prefer supporting local businesses",
+        "Mobile-first discovery is the future",
+        "Hyper-local is underserved"
+      ]
+    },
+    "revenue": {
+      "headline": "Built to scale profitably",
+      "models": [
+        {
+          "tier": "Free",
+          "price": "$0",
+          "features": ["Basic listing", "5km radius", "Standard support"]
+        },
+        {
+          "tier": "Pro",
+          "price": "$29/mo",
+          "features": ["Featured placement", "Analytics", "Push notifications", "Priority support"]
+        },
+        {
+          "tier": "Enterprise",
+          "price": "Custom",
+          "features": ["Multiple locations", "API access", "White-label", "Dedicated support"]
+        }
+      ]
+    }
+  },
+
+  "merchant_signup_flow": {
+    "step1": {
+      "title": "What do you offer?",
+      "description": "Select the category that best describes your business",
+      "input": "Category selection (12 options)"
+    },
+    "step2": {
+      "title": "Tell us about your business",
+      "fields": ["Business name", "Description", "Website (optional)"]
+    },
+    "step3": {
+      "title": "Where are you located?",
+      "description": "We'll show you to customers within 5km",
+      "input": "Address or map picker"
+    },
+    "step4": {
+      "title": "How can we reach you?",
+      "fields": ["Name", "Email", "Phone"]
+    },
+    "step5": {
+      "title": "You're on the list!",
+      "message": "We'll notify you when LocalSphere launches in your area. In the meantime, we'll keep you updated on our progress.",
+      "cta": "Share with other local businesses"
+    }
+  },
+
+  "components_to_add": [
+    "PitchPage.tsx - Immersive pitch experience",
+    "ProblemSection.tsx - Problem visualization",
+    "SolutionSection.tsx - Solution with stats",
+    "MarketSection.tsx - Market opportunity",
+    "RevenueSection.tsx - Pricing tiers",
+    "MerchantSignup.tsx - Multi-step form",
+    "MerchantBenefits.tsx - Feature showcase",
+    "StatsCounter.tsx - Animated numbers",
+    "PricingCard.tsx - Pricing tier cards"
+  ],
+
+  "navigation_updates": {
+    "header": {
+      "left": "LocalSphere logo",
+      "center": ["Explore", "For Merchants", "Pitch"],
+      "right": ["Join Waitlist", "Sign In"]
+    },
+    "footer": {
+      "sections": [
+        {
+          "title": "Platform",
+          "links": ["Explore", "Categories", "How it works"]
+        },
+        {
+          "title": "For Business",
+          "links": ["Merchant signup", "Pricing", "Success stories"]
+        },
+        {
+          "title": "Company",
+          "links": ["About", "Pitch", "Contact"]
+        }
+      ]
+    }
+  },
+
+  "implementation_priority": [
+    "1. Add 8 new categories to categoryConfig.ts",
+    "2. Create PitchPage with immersive storytelling",
+    "3. Build MerchantSignup multi-step form",
+    "4. Add navigation header with links",
+    "5. Create MerchantBenefits page",
+    "6. Add footer with sitemap",
+    "7. Update routing for new pages"
+  ]
+}

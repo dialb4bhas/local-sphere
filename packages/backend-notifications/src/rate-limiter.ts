@@ -1,3 +1,10 @@
+/**
+ * Rate limiter implementation.
+ *
+ * TODO: Replace in-memory Map with a persistent store (DynamoDB or Redis) for production use.
+ * In a Lambda environment, the in-memory store is ephemeral and will be reset on every cold start,
+ * making rate limiting ineffective across multiple invocations.
+ */
 export class RateLimiter {
   private readonly maxNotificationsPerDay = 3;
   private readonly ttlHours = 24;
